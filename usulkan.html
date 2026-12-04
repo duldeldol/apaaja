@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Usulkan Spot Budaya &amp; UMKM — NusaLoka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: "#f5efe6",
+            parchment: "#ebe2d3",
+            obsidian: "#111613",
+            sienna: "#c2512d",
+            "sienna-dark": "#9e3e20",
+            lontar: "#d4a345",
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            editorial: ['"Playfair Display"', "serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-alabaster text-obsidian antialiased selection:bg-sienna selection:text-white">
+
+  <!-- ==================== UNIFIED FLOATING PILL NAVBAR ==================== -->
+  <header class="fixed top-4 sm:top-5 left-0 right-0 z-40 px-4 pointer-events-none">
+    <div class="glass-pill-light pointer-events-auto relative max-w-4xl mx-auto rounded-full pl-5 pr-2 py-1.5 flex items-center justify-between gap-4">
+      <a href="./index.html" aria-label="NusaLoka" class="inline-flex items-center shrink-0">
+        <svg viewBox="0 0 210 54" class="h-8 w-auto fill-current">
+          <text x="98" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="30">
+            NusaLoka
+          </text>
+          <path d="M 30,40 C 72,48 134,47 180,36 C 136,44 74,44 30,40 Z" class="text-sienna fill-current" />
+          <path d="M 186,30 L 187.5,33.5 L 191,35 L 187.5,36.5 L 186,40 L 184.5,36.5 L 181,35 L 184.5,33.5 Z" class="text-sienna fill-current" />
+        </svg>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium">
+        <a href="./index.html#beranda" class="pill-nav-item">Beranda</a>
+        <a href="./peta.html" class="pill-nav-item">Peta Nusantara</a>
+        <a href="./eksplorasi.html" class="pill-nav-item">Eksplorasi</a>
+      </nav>
+
+      <a
+        href="./usulkan.html"
+        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sienna text-white text-[13px] font-semibold shadow-sm"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <path d="M12 9v4M10 11h4" />
+        </svg>
+        <span>Usulkan Spot</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="pt-32 pb-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Page Header -->
+      <div class="pb-8 mb-10 hairline-b">
+        <span class="font-mono text-xs uppercase tracking-widest text-sienna">
+          KONTRIBUSI KOMUNITAS // PEMBERDAYAAN LOKAL
+        </span>
+        <h1 class="font-editorial text-4xl sm:text-6xl text-obsidian mt-2 leading-tight">
+          Usulkan Spot Budaya &amp; UMKM
+        </h1>
+        <p class="text-sm sm:text-base text-obsidian/75 max-w-2xl mt-3 leading-relaxed">
+          Punya desa adat, kuliner tradisional, atau sanggar pengrajin lokal yang belum terdata? Daftarkan di sini agar langsung muncul di Peta Interaktif dan Direktori NusaLoka.
+        </p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-10 items-start">
+        <!-- Left Info Panel -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-obsidian text-alabaster p-6 space-y-4">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-lontar">KENAPA IKUT BERKONTRIBUSI?</p>
+            <h2 class="font-editorial text-2xl leading-snug">
+              Membantu pengrajin &amp; desa wisata daerah lebih mudah ditemukan.
+            </h2>
+            <ul class="space-y-3 text-xs text-alabaster/80 pt-2 border-t border-alabaster/15">
+              <li>• Spot baru otomatis muncul di koordinat peta kepulauan.</li>
+              <li>• Cerita sejarah &amp; nama UMKM lokal langsung terkurasi di direktori.</li>
+              <li>• Tersimpan langsung di browser (`localStorage`) untuk simulasi demo.</li>
+            </ul>
+          </div>
+
+          <div class="bg-white hairline-all p-5 space-y-2">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-sienna">TIPS PENGISIAN</p>
+            <p class="text-xs text-obsidian/75 leading-relaxed">
+              Sertakan nama sanggar, kelompok pengrajin, atau pelaku kuliner spesifik di kolom <strong>UMKM Lokal</strong> supaya wisatawan tahu siapa yang bisa mereka dukung saat berkunjung.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Form -->
+        <div class="lg:col-span-7 bg-white hairline-all p-6 sm:p-8">
+          <form id="contribute-page-form" class="space-y-5 text-sm">
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                Nama Destinasi / Spot Budaya
+              </label>
+              <input
+                name="name"
+                required
+                placeholder="cth. Kampung Tenun Troso"
+                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+              />
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                  Wilayah Kepulauan
+                </label>
+                <select name="region" class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna">
+                  <option>Sumatra</option>
+                  <option selected>Jawa</option>
+                  <option>Bali &amp; Nusa Tenggara</option>
+                  <option>Kalimantan</option>
+                  <option>Sulawesi</option>
+                  <option>Papua &amp; Maluku</option>
+                </select>
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                  Kategori
+                </label>
+                <select name="category" class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna">
+                  <option>Warisan Budaya</option>
+                  <option>Kuliner Otentik</option>
+                  <option>Wisata Alam</option>
+                  <option>UMKM &amp; Pengrajin</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                  Kota / Provinsi
+                </label>
+                <input
+                  name="province"
+                  required
+                  placeholder="cth. Jepara, Jawa Tengah"
+                  class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                />
+              </div>
+              <div>
+                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                  Estimasi Biaya Kunjungan (Rp)
+                </label>
+                <input
+                  name="estimatedCost"
+                  type="number"
+                  min="0"
+                  value="50000"
+                  required
+                  class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                Nama UMKM / Sanggar Lokal
+              </label>
+              <input
+                name="umkm"
+                required
+                placeholder="cth. Galeri Tenun Ikat Kartini"
+                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+              />
+            </div>
+
+            <div>
+              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                Cerita Singkat Budaya
+              </label>
+              <textarea
+                name="story"
+                rows="4"
+                required
+                placeholder="Ceritakan keunikan sejarah, tradisi, atau proses kerajinan di tempat ini..."
+                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full py-3.5 bg-sienna text-white text-xs font-semibold uppercase tracking-wider hover:bg-sienna-dark transition-colors"
+            >
+              Simpan &amp; Tampilkan di NusaLoka
+            </button>
+          </form>
+
+          <!-- Success State -->
+          <div id="submit-success-box" class="hidden text-center py-8 space-y-4">
+            <span class="inline-block font-mono text-xs uppercase tracking-widest text-sienna">BERHASIL TERSIMPAN</span>
+            <h3 class="font-editorial text-3xl text-obsidian">Spot Budaya Baru Ditambahkan!</h3>
+            <p class="text-sm text-obsidian/70 max-w-md mx-auto">
+              Data tempat dan UMKM lokal barusan udah masuk ke direktori serta peta Nusantara.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+              <a
+                href="./index.html#galeri-budaya"
+                class="px-6 py-3 bg-obsidian text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-sienna transition-colors"
+              >
+                Lihat di Direktori →
+              </a>
+              <button
+                id="btn-add-another"
+                type="button"
+                class="px-6 py-3 hairline-all text-xs font-semibold uppercase tracking-wider hover:bg-parchment transition-colors"
+              >
+                Tambah Spot Lain
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bg-obsidian text-alabaster py-10 border-t border-alabaster/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-alabaster/60">
+      <span>© 2026 NUSALOKA — BUDAYA &amp; PARIWISATA NUSANTARA</span>
+      <a href="./index.html" class="text-lontar hover:underline">KEMBALI KE BERANDA →</a>
+    </div>
+  </footer>
+
+  <script src="./js/usulkan.js"></script>
+  <script src="./js/transitions.js"></script>
+</body>
+</html>

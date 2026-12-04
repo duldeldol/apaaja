@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NusaLoka — Jelajah Budaya &amp; Wisata Nusantara</title>
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: "#f5efe6",
+            parchment: "#ebe2d3",
+            obsidian: "#111613",
+            sienna: "#c2512d",
+            "sienna-dark": "#9e3e20",
+            lontar: "#d4a345",
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            editorial: ['"DM Serif Display"', "serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-[#111613] text-alabaster antialiased selection:bg-sienna selection:text-white overflow-hidden">
+
+  <!-- ==================== CINEMATIC PRELOADER ==================== -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-obsidian flex items-center justify-center">
+    <!-- Scenic Landscape Background -->
+    <div class="absolute inset-0 overflow-hidden">
+      <img
+        src="https://images.unsplash.com/photo-1588668214407-6ea9a6d8c272?auto=format&fit=crop&w=1800&q=85"
+        alt="Pemandangan Pegunungan Nusantara"
+        class="preloader-bg-img absolute inset-0 w-full h-full object-cover opacity-60"
+      />
+      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-obsidian/65"></div>
+    </div>
+
+    <!-- Center Brand with Custom Swash Wordmark & Dual-Wave SVG -->
+    <div class="relative z-10 text-center px-6 max-w-3xl w-full">
+      <div class="preloader-title mx-auto w-full max-w-[660px]">
+        <svg viewBox="0 0 760 190" class="w-full h-auto overflow-visible" aria-label="NusaLoka">
+          <defs>
+            <linearGradient id="wave-cream-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#e8dccb" />
+            </linearGradient>
+            <clipPath id="nusaloka-text-clip">
+              <!-- Playfair Bold Italic + Continuous Tapered Calligraphic Flourish & Compass Spark -->
+              <text
+                x="380"
+                y="108"
+                text-anchor="middle"
+                font-family="Playfair Display, serif"
+                font-style="italic"
+                font-weight="700"
+                font-size="108"
+                letter-spacing="1"
+              >
+                NusaLoka
+              </text>
+              <path d="M 138,132 C 265,156 475,154 636,118 C 485,146 275,146 138,132 Z" />
+              <path d="M 654,100 L 658,111 L 669,115 L 658,119 L 654,130 L 650,119 L 639,115 L 650,111 Z" />
+            </clipPath>
+          </defs>
+
+          <!-- Ghost Outline Custom Wordmark -->
+          <g
+            fill="rgba(245, 239, 230, 0.12)"
+            stroke="rgba(245, 239, 230, 0.48)"
+            stroke-width="1.15"
+          >
+            <text
+              x="380"
+              y="108"
+              text-anchor="middle"
+              font-family="Playfair Display, serif"
+              font-style="italic"
+              font-weight="700"
+              font-size="108"
+              letter-spacing="1"
+            >
+              NusaLoka
+            </text>
+            <path d="M 138,132 C 265,156 475,154 636,118 C 485,146 275,146 138,132 Z" />
+            <path d="M 654,100 L 658,111 L 669,115 L 658,119 L 654,130 L 650,119 L 639,115 L 650,111 Z" />
+          </g>
+
+          <!-- Clipped Rolling Waves Inside Custom Wordmark -->
+          <g clip-path="url(#nusaloka-text-clip)" class="wave-glow">
+            <!-- Back Wave (Gold) -->
+            <g class="wave-rise-layer">
+              <path
+                class="wave-scroll-back"
+                fill="rgba(212, 163, 69, 0.72)"
+                d="M0,18 Q37.5,-8 75,18 T150,18 T225,18 T300,18 T375,18 T450,18 T525,18 T600,18 T675,18 T750,18 T825,18 T900,18 T975,18 T1050,18 L1050,240 L0,240 Z"
+              />
+            </g>
+            <!-- Front Wave (Gradient Cream) -->
+            <g class="wave-rise-layer">
+              <path
+                class="wave-scroll-front"
+                fill="url(#wave-cream-grad)"
+                d="M0,22 Q37.5,-2 75,22 T150,22 T225,22 T300,22 T375,22 T450,22 T525,22 T600,22 T675,22 T750,22 T825,22 T900,22 T975,22 T1050,22 L1050,240 L0,240 Z"
+              />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <p class="preloader-subtitle -mt-2 text-xs sm:text-sm text-alabaster/80 tracking-wide">
+        Menelusuri jejak budaya &amp; pesona alam Nusantara.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== FIXED MULTI-SCENE SCENIC BACKGROUNDS (OUTSIDE TRANSFORM STAGE) ==================== -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#111613]">
+    <!-- Scene 1: Hero (Bali Heritage & Lush Terraces) -->
+    <img
+      id="bg-scene-1"
+      src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1800&q=85"
+      alt="Pesona Budaya Nusantara"
+      class="bg-scene-layer absolute inset-0 w-full h-full object-cover opacity-55 will-change-transform"
+    />
+    <!-- Scene 2: Misi Kami (Tebing Pantai Nusantara) -->
+    <img
+      id="bg-scene-2"
+      src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1800&q=85"
+      alt="Kepulauan Nusantara"
+      class="bg-scene-layer absolute inset-0 w-full h-full object-cover opacity-0 will-change-transform"
+    />
+    <!-- Scene 3: Tiga Pilar & Sorotan (Batik & Karya Lokal) -->
+    <img
+      id="bg-scene-3"
+      src="https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=1800&q=85"
+      alt="Karya Budaya Lokal"
+      class="bg-scene-layer absolute inset-0 w-full h-full object-cover opacity-0 will-change-transform"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 55% 45%, rgba(17, 22, 19, 0.45) 0%, rgba(17, 22, 19, 0.9) 88%);"
+    ></div>
+  </div>
+
+  <!-- ==================== REVEAL STAGE ==================== -->
+  <div id="reveal-stage" class="dissolve-start relative z-10">
+
+  <!-- ==================== TOP VIEWPORT SCROLL PROGRESS ==================== -->
+  <div class="fixed top-0 left-0 right-0 h-[3px] z-50 pointer-events-none">
+    <div id="nav-scroll-progress" class="h-full bg-sienna w-0 transition-none"></div>
+  </div>
+
+  <!-- ==================== UNIFIED FLOATING PILL NAVBAR ==================== -->
+  <header id="main-navbar" class="fixed top-4 sm:top-5 left-0 right-0 z-40 px-4 pointer-events-none">
+    <div id="pill-nav-shell" class="glass-pill-dark pointer-events-auto max-w-4xl mx-auto rounded-full pl-5 pr-2 py-1.5 flex items-center justify-between gap-4 transition-all duration-500">
+      <!-- Left: Brand Wordmark -->
+      <a href="#beranda" aria-label="NusaLoka" class="inline-flex items-center shrink-0">
+        <svg viewBox="0 0 210 54" class="h-8 w-auto fill-current">
+          <text x="98" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="30">
+            NusaLoka
+          </text>
+          <path d="M 30,40 C 72,48 134,47 180,36 C 136,44 74,44 30,40 Z" class="text-sienna fill-current" />
+          <path d="M 186,30 L 187.5,33.5 L 191,35 L 187.5,36.5 L 186,40 L 184.5,36.5 L 181,35 L 184.5,33.5 Z" class="text-sienna fill-current" />
+        </svg>
+      </a>
+
+      <!-- Center: Active-Aware Nav Links with Sliding Liquid Pill -->
+      <nav id="pill-nav-links" class="relative hidden md:flex items-center gap-1.5 text-[13px] font-medium">
+        <span id="nav-active-slider" class="pill-active-slider" aria-hidden="true"></span>
+        <a href="#beranda" data-nav-section="beranda" class="pill-nav-item relative z-10 is-active">Beranda</a>
+        <a href="./peta.html" class="pill-nav-item relative z-10">Peta Nusantara</a>
+        <a href="./eksplorasi.html" class="pill-nav-item relative z-10">Eksplorasi</a>
+      </nav>
+
+      <!-- Right: Single Pill CTA + Mobile Toggle -->
+      <div class="flex items-center gap-1.5">
+        <a
+          href="./usulkan.html"
+          class="pill-cta-btn group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[13px] font-semibold transition-colors"
+        >
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+            <path d="M12 9v4M10 11h4" />
+          </svg>
+          <span>Usulkan Spot</span>
+        </a>
+
+        <button
+          id="btn-mobile-menu"
+          type="button"
+          aria-label="Menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-current/10 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pointer-events-auto mt-2.5 max-w-4xl mx-auto bg-white/95 backdrop-blur-md text-obsidian rounded-2xl p-4 shadow-xl border border-obsidian/10 space-y-2 text-sm font-medium">
+      <a href="#beranda" class="block py-1.5 hover:text-sienna">Beranda</a>
+      <a href="./peta.html" class="block py-1.5 hover:text-sienna">Peta Nusantara</a>
+      <a href="./eksplorasi.html" class="block py-1.5 hover:text-sienna">Eksplorasi</a>
+      <a
+        href="./usulkan.html"
+        class="inline-flex items-center gap-2 py-2 border-t border-obsidian/10 text-sienna font-semibold"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+          <path d="M12 9v4M10 11h4" />
+        </svg>
+        <span>Usulkan Spot Budaya</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== STICKY SCROLL STAGE (HERO -> VISION) ==================== -->
+    <section id="beranda" class="relative h-[220vh] text-alabaster">
+      <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between px-5 sm:px-8 lg:px-12 pt-28 pb-10">
+        <!-- PHASE 1 OVERLAY: Hero Top-Left & Bottom-Left Copy -->
+        <div id="hero-copy-layer" class="relative z-20 max-w-7xl mx-auto w-full h-full flex flex-col justify-between">
+          <div class="max-w-2xl space-y-5 pt-2 sm:pt-4">
+            <h1 class="text-4xl sm:text-6xl lg:text-[4.25rem] font-medium tracking-[-0.03em] leading-[1.03] text-alabaster">
+              Tempat Budaya,<br />
+              Alam, dan Karya<br />
+              Lokal Bertemu
+            </h1>
+
+            <div>
+              <a
+                href="./peta.html"
+                class="inline-flex items-center gap-3 group text-[11px] font-mono uppercase tracking-[0.2em] text-alabaster/80 hover:text-white transition-colors"
+              >
+                <span>JELAJAHI PETA</span>
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded bg-sienna text-white font-bold group-hover:translate-x-1 transition-transform">
+                  →
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <p class="max-w-sm text-xs sm:text-sm text-alabaster/75 leading-relaxed">
+              NusaLoka memetakan kisah warisan budaya, kuliner otentik, dan pengrajin UMKM di enam gugus kepulauan Indonesia.
+            </p>
+          </div>
+        </div>
+
+        <!-- PHASE 2 OVERLAY: Centered Vision Statement -->
+        <div
+          id="vision-copy-layer"
+          class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center px-4 opacity-0"
+        >
+          <div class="max-w-3xl mx-auto text-center space-y-4">
+            <h2 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-medium tracking-[-0.03em] leading-[1.06] text-white drop-shadow-[0_6px_28px_rgba(0,0,0,0.85)]">
+              Dari Cerita Daerah Menuju<br />Pemberdayaan Nyata
+            </h2>
+            <p class="text-sm sm:text-base text-alabaster/90 max-w-xl mx-auto leading-relaxed drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+              Menghubungkan wisatawan dengan pengrajin lokal dan desa adat, sehingga setiap kunjungan memberi dampak langsung bagi pelestarian budaya.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STICKY CHAPTER 2: 3 PILAR ==================== -->
+    <section id="pilar-budaya" class="sticky-chapter relative z-10 h-[155vh]">
+      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+        <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-alabaster">
+                Tiga Pilar Pelestarian Lokal
+              </h2>
+            </div>
+
+            <a
+              href="./peta.html"
+              class="inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-sienna text-white text-xs font-bold uppercase tracking-wider hover:bg-sienna-dark transition-colors self-start md:self-auto"
+            >
+              <span>Buka Peta Interaktif</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-6">
+            <!-- Card 01 -->
+            <a href="./peta.html" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
+              <span class="pointer-events-none absolute -top-3 right-5 font-editorial italic text-8xl text-white/[0.04] group-hover:text-sienna/15 transition-colors select-none">
+                01
+              </span>
+              <div class="space-y-5 relative z-10">
+                <div class="w-12 h-12 rounded-2xl bg-sienna/20 text-sienna flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M3 21h18" />
+                    <path d="M5 21V10l7-5 7 5v11" />
+                    <path d="M9 21v-6h6v6" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-lontar">WARISAN BUDAYA</span>
+                  <h3 class="text-2xl font-medium text-alabaster mt-1.5">Desa Adat &amp; Tradisi Hidup</h3>
+                  <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">
+                    Menelusuri sejarah arsitektur tradisional, ritual adat, dan kearifan lokal dari Laweyan hingga Tongkonan Kete Kesu.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-alabaster/60 group-hover:text-lontar transition-colors">
+                <span>Jelajahi Warisan</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+
+            <!-- Card 02 -->
+            <a href="./peta.html" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
+              <span class="pointer-events-none absolute -top-3 right-5 font-editorial italic text-8xl text-white/[0.04] group-hover:text-lontar/15 transition-colors select-none">
+                02
+              </span>
+              <div class="space-y-5 relative z-10">
+                <div class="w-12 h-12 rounded-2xl bg-lontar/20 text-lontar flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-lontar">KULINER &amp; ALAM</span>
+                  <h3 class="text-2xl font-medium text-alabaster mt-1.5">Cita Rasa &amp; Ekowisata</h3>
+                  <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">
+                    Mengangkat kuliner otentik daerah dan ekowisata berkelanjutan yang dikelola langsung oleh masyarakat setempat.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-alabaster/60 group-hover:text-lontar transition-colors">
+                <span>Temukan Destinasi</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+
+            <!-- Card 03 -->
+            <a href="./usulkan.html" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
+              <span class="pointer-events-none absolute -top-3 right-5 font-editorial italic text-8xl text-white/[0.04] group-hover:text-sienna/15 transition-colors select-none">
+                03
+              </span>
+              <div class="space-y-5 relative z-10">
+                <div class="w-12 h-12 rounded-2xl bg-sienna/20 text-sienna flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M6 8h12l1 12H5L6 8Z" />
+                    <path d="M9 8a3 3 0 0 1 6 0" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[10px] uppercase tracking-widest text-lontar">PEMBERDAYAAN UMKM</span>
+                  <h3 class="text-2xl font-medium text-alabaster mt-1.5">Dukung Pengrajin Daerah</h3>
+                  <p class="text-sm text-alabaster/70 mt-2.5 leading-relaxed">
+                    Setiap titik destinasi terhubung dengan sanggar dan UMKM lokal, serta terbuka bagi komunitas untuk mengusulkan spot baru.
+                  </p>
+                </div>
+              </div>
+              <div class="pt-6 mt-6 border-t border-white/[0.06] flex items-center justify-between font-mono text-[11px] uppercase tracking-wider text-alabaster/60 group-hover:text-sienna transition-colors">
+                <span>Daftarkan UMKM</span>
+                <span class="group-hover:translate-x-1 transition-transform">→</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STICKY CHAPTER 3: SOROTAN BUDAYA PILIHAN ==================== -->
+    <section id="sorotan-budaya" class="sticky-chapter relative z-10 h-[165vh]">
+      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+        <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+              <h2 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-alabaster">
+                Kisah &amp; Destinasi Pilihan
+              </h2>
+            </div>
+
+            <a
+              href="./peta.html"
+              class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-lontar hover:text-white transition-colors"
+            >
+              <span>Lihat Semua di Peta Nusantara</span>
+              <span>→</span>
+            </a>
+          </div>
+
+          <div id="featured-spots-grid" class="grid md:grid-cols-3 gap-6">
+            <!-- Rendered dynamically from data.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STICKY CHAPTER 4: DAMPAK & AJAKAN KONTRIBUSI ==================== -->
+    <section id="dampak-komunitas" class="sticky-chapter relative z-10 h-[145vh]">
+      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+        <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
+          <div class="glass-card-premium rounded-3xl p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <span class="font-mono text-[10px] uppercase tracking-widest text-lontar">
+                BERDAYA BERSAMA KOMUNITAS
+              </span>
+              <h2 class="text-3xl sm:text-4xl font-medium tracking-[-0.02em] text-alabaster leading-tight">
+                Kenalkan Warisan Daerah &amp; UMKM Lokal ke Seluruh Nusantara
+              </h2>
+              <p class="text-sm text-alabaster/75 leading-relaxed max-w-xl">
+                Setiap desa adat, sanggar seni, dan kuliner tradisional punya nilai ekonomi &amp; sejarah yang layak diketahui lebih banyak wisatawan.
+              </p>
+              <div class="pt-2">
+                <a
+                  href="./usulkan.html"
+                  class="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-sienna text-white text-xs font-bold uppercase tracking-wider hover:bg-sienna-dark transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+                    <path d="M12 9v4M10 11h4" />
+                  </svg>
+                  <span>Usulkan Spot Budaya</span>
+                  <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-3 gap-4 pt-6 lg:pt-0 lg:pl-8 border-t lg:border-t-0 lg:border-l border-white/15 text-center">
+              <div>
+                <span class="block text-3xl sm:text-4xl font-medium text-sienna">6</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/65 mt-1 block">Kepulauan</span>
+              </div>
+              <div>
+                <span id="stat-total-spots" class="block text-3xl sm:text-4xl font-medium text-alabaster">8+</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/65 mt-1 block">Spot Budaya</span>
+              </div>
+              <div>
+                <span class="block text-3xl sm:text-4xl font-medium text-lontar">100%</span>
+                <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/65 mt-1 block">Lokal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 bg-[#0d110e]/95 backdrop-blur-xl text-alabaster py-16 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 grid md:grid-cols-12 gap-10">
+      <!-- Brand & Mission -->
+      <div class="md:col-span-5 space-y-4">
+        <a href="#beranda" aria-label="NusaLoka" class="inline-flex items-center">
+          <svg viewBox="0 0 210 54" class="h-9 w-auto fill-current text-alabaster">
+            <text x="98" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="30">
+              NusaLoka
+            </text>
+            <path d="M 30,40 C 72,48 134,47 180,36 C 136,44 74,44 30,40 Z" class="text-sienna fill-current" />
+            <path d="M 186,30 L 187.5,33.5 L 191,35 L 187.5,36.5 L 186,40 L 184.5,36.5 L 181,35 L 184.5,33.5 Z" class="text-sienna fill-current" />
+          </svg>
+        </a>
+        <p class="text-sm text-alabaster/70 leading-relaxed max-w-sm">
+          Platform eksplorasi budaya, kuliner otentik, dan pemberdayaan UMKM lokal di enam gugus kepulauan Indonesia.
+        </p>
+      </div>
+
+      <!-- Navigation -->
+      <div class="md:col-span-3 space-y-3">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-lontar">NAVIGASI</p>
+        <ul class="space-y-2.5 text-xs text-alabaster/75">
+          <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
+          <li><a href="./peta.html" class="hover:text-white transition-colors">Peta Nusantara</a></li>
+          <li><a href="#sorotan-budaya" class="hover:text-white transition-colors">Kisah Pilihan</a></li>
+          <li><a href="./usulkan.html" class="inline-flex items-center gap-1.5 hover:text-sienna transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <path d="M12 9v4M10 11h4" />
+            </svg>
+            <span>Usulkan Spot Budaya</span>
+          </a></li>
+        </ul>
+      </div>
+
+      <!-- Categories & Back to Top -->
+      <div class="md:col-span-4 space-y-3">
+        <p class="font-mono text-[10px] uppercase tracking-widest text-lontar">FOKUS KURASI</p>
+        <div class="flex flex-wrap gap-2 text-[11px] font-mono text-alabaster/75">
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Warisan Budaya</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Kuliner Otentik</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">Wisata Alam</span>
+          <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10">UMKM Lokal</span>
+        </div>
+        <div class="pt-3">
+          <a
+            href="#beranda"
+            class="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-lontar hover:text-white transition-colors"
+          >
+            <span>Kembali ke Atas ↑</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-alabaster/50">
+      <span>© 2026 NUSALOKA — BUDAYA &amp; PARIWISATA NUSANTARA</span>
+      <span>MENJAGA WARISAN, MEMBERDAYAKAN LOKAL</span>
+    </div>
+  </footer>
+  </div><!-- End #reveal-stage -->
+
+  <!-- ==================== MODAL DETAIL CERITA (BORDERLESS FROSTED GLASS) ==================== -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a0e0b]/80 backdrop-blur-md">
+    <div class="glass-card-premium rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] relative">
+      <button
+        id="btn-close-detail"
+        type="button"
+        aria-label="Tutup detail"
+        class="group absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#111613]/75 backdrop-blur-xl text-alabaster/90 hover:bg-sienna hover:text-white transition-all duration-300 shadow-lg"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-widest">Tutup</span>
+        <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 bg-obsidian text-alabaster text-xs font-mono uppercase tracking-wider shadow-xl"></div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+  <script src="./js/transitions.js"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+/* NusaLoka — Cinematic Editorial Design System */
+
+:root {
+  --bg-alabaster: #f5efe6;
+  --bg-parchment: #ebe2d3;
+  --ink-obsidian: #111613;
+  --accent-sienna: #c2512d;
+  --accent-lontar: #d4a345;
+  --hairline: rgba(17, 22, 19, 0.14);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-alabaster);
+  color: var(--ink-obsidian);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  overflow-x: hidden;
+}
+
+.font-editorial {
+  font-family: "Playfair Display", serif;
+}
+
+.font-mono-meta {
+  font-family: "JetBrains Mono", monospace;
+}
+
+/* ==================== CINEMATIC PRELOADER & DISSOLVE TRANSITION ==================== */
+#preloader {
+  transition: opacity 1.7s cubic-bezier(0.4, 0, 0.2, 1),
+    filter 1.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#preloader.preloader-done {
+  opacity: 0;
+  filter: blur(14px);
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+#reveal-stage.dissolve-start {
+  opacity: 0.25;
+  transform: scale(1.03);
+}
+
+#reveal-stage.dissolve-active {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 1.7s cubic-bezier(0.4, 0, 0.2, 1),
+    transform 1.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#reveal-stage.dissolve-settled {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes slowZoom {
+  0% {
+    transform: scale(1.14);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.preloader-bg-img {
+  animation: slowZoom 4.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes revealText {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    letter-spacing: 0.08em;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    letter-spacing: -0.02em;
+  }
+}
+
+.preloader-title {
+  animation: revealText 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.preloader-subtitle {
+  opacity: 0;
+  animation: revealText 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+}
+
+.preloader-skip {
+  opacity: 0;
+  animation: revealText 0.7s ease 0.9s forwards;
+}
+
+.wave-glow {
+  filter: drop-shadow(0 6px 24px rgba(245, 239, 230, 0.22));
+}
+
+/* Scroll Reveal Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered Reveal for Tiga Pilar Section */
+.pillar-reveal {
+  opacity: 0;
+  transform: translateY(34px) scale(0.97);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pillar-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.bg-scene-layer {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Real Dual Rolling Waves Inside SVG Text */
+.wave-rise-layer {
+  animation: waveRiseUp 3.5s cubic-bezier(0.37, 0, 0.63, 1) forwards;
+}
+
+.wave-scroll-front {
+  animation: waveHorizontalFront 1.35s linear infinite;
+}
+
+.wave-scroll-back {
+  animation: waveHorizontalBack 1.8s linear infinite;
+}
+
+@keyframes waveRiseUp {
+  0% {
+    transform: translateY(165px);
+  }
+  100% {
+    transform: translateY(-25px);
+  }
+}
+
+@keyframes waveHorizontalFront {
+  0% {
+    transform: translateX(0px);
+  }
+  100% {
+    transform: translateX(-150px);
+  }
+}
+
+@keyframes waveHorizontalBack {
+  0% {
+    transform: translateX(-150px);
+  }
+  100% {
+    transform: translateX(0px);
+  }
+}
+
+/* ==================== HERO FLOATING ISLAND PARALLAX ==================== */
+@keyframes heroFloatIdle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.hero-float-main {
+  animation: heroFloatIdle 6.5s ease-in-out infinite;
+  transition: transform 0.25s ease-out;
+}
+
+.hero-float-left {
+  animation: heroFloatIdle 5.2s ease-in-out 0.8s infinite;
+}
+
+.hero-float-right {
+  animation: heroFloatIdle 5.8s ease-in-out 1.6s infinite;
+}
+
+/* ==================== FROSTED LIQUID GLASS PILL NAV ==================== */
+.glass-pill-dark {
+  background: rgba(17, 22, 19, 0.34);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: #f5efe6;
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill-light {
+  background: rgba(245, 239, 230, 0.65);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: #111613;
+  box-shadow: 0 14px 36px -12px rgba(17, 22, 19, 0.18);
+}
+
+.pill-nav-item {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  transition: color 0.35s ease, transform 0.25s ease;
+}
+
+.pill-active-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  border-radius: 9999px;
+  pointer-events: none;
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease;
+}
+
+/* Links inside Dark Glass */
+.glass-pill-dark .pill-nav-item {
+  color: rgba(245, 239, 230, 0.65);
+}
+.glass-pill-dark .pill-nav-item:hover,
+.glass-pill-dark .pill-nav-item.is-active {
+  color: #ffffff;
+}
+.glass-pill-dark .pill-nav-item.is-active {
+  font-weight: 600;
+}
+.glass-pill-dark .pill-active-slider {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+.glass-pill-dark .pill-cta-btn {
+  background-color: rgba(245, 239, 230, 0.9);
+  color: #111613;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.glass-pill-dark .pill-cta-btn:hover {
+  background-color: #ffffff;
+  color: #111613;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px -6px rgba(245, 239, 230, 0.38);
+}
+
+/* Links inside Light Glass */
+.glass-pill-light .pill-nav-item {
+  color: rgba(17, 22, 19, 0.6);
+}
+.glass-pill-light .pill-nav-item:hover,
+.glass-pill-light .pill-nav-item.is-active {
+  color: #111613;
+}
+.glass-pill-light .pill-nav-item.is-active {
+  font-weight: 600;
+}
+.glass-pill-light .pill-active-slider {
+  background-color: rgba(17, 22, 19, 0.09);
+}
+.glass-pill-light .pill-cta-btn {
+  background-color: #111613;
+  color: #f5efe6;
+}
+.glass-pill-light .pill-cta-btn:hover {
+  background-color: #c2512d;
+  color: #ffffff;
+}
+
+/* Hairline Borders */
+.hairline-all {
+  border: 1px solid var(--hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--hairline);
+}
+.hairline-t {
+  border-top: 1px solid var(--hairline);
+}
+
+/* Editorial Card Hover */
+.editorial-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.editorial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(17, 22, 19, 0.45);
+}
+
+.editorial-card:hover .card-img {
+  transform: scale(1.05);
+}
+
+.card-img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Borderless Premium Frosted Glass Card */
+.glass-card-premium {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(22, 26, 23, 0.72) 55%,
+    rgba(17, 22, 19, 0.85) 100%
+  );
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  box-shadow: 0 24px 60px -15px rgba(0, 0, 0, 0.65);
+}
+
+/* 3D Interactive Card Tilt */
+.card-3d-tilt {
+  transform-style: preserve-3d;
+  transition: transform 0.28s ease-out, box-shadow 0.35s ease, background 0.35s ease;
+  will-change: transform;
+}
+
+.card-3d-tilt:hover {
+  box-shadow: 0 32px 70px -16px rgba(0, 0, 0, 0.85);
+}
+
+/* Dark Interactive Map */
+.map-island-dark {
+  fill: url(#island-terrain);
+  stroke: rgba(245, 239, 230, 0.34);
+  stroke-width: 0.65;
+  filter: url(#island-shadow);
+  cursor: pointer;
+  transition: filter 0.3s ease, stroke 0.3s ease, opacity 0.3s ease;
+}
+
+.map-island-dark:hover {
+  fill: url(#island-terrain-hover);
+  stroke: rgba(212, 163, 69, 0.58);
+}
+
+.map-island-dark.map-island-active {
+  fill: url(#island-terrain-active) !important;
+  stroke: rgba(245, 239, 230, 0.68);
+}
+
+/* Smooth Frosted Modal Entrance & Exit */
+.modal-backdrop-smooth {
+  opacity: 0;
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop-smooth.is-open {
+  opacity: 1;
+}
+
+.modal-card-smooth {
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-backdrop-smooth.is-open .modal-card-smooth {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@keyframes pinPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.map-pin-pulse {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pinPulse 2.3s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.map-pin-group {
+  cursor: pointer;
+}
+
+.map-pin-group:hover .map-pin-core {
+  fill: #ffffff;
+  r: 6.5;
+}
+
+/* Hide Native Page Scrollbar (Replaced by Custom Floating Pill) */
+html,
+body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modal / Drawer Inner Scrollbar */
+.modal-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.modal-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.modal-scroll::-webkit-scrollbar-thumb {
+  background: rgba(158, 147, 130, 0.65);
+  border-radius: 9999px;
+}
+
+/* Smooth Cross-Page Navigation Transitions */
+@view-transition {
+  navigation: auto;
+}
+
+html {
+  background-color: #111613;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+body.page-entering {
+  animation: pageFadeIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+body.page-is-leaving {
+  opacity: 0 !important;
+  transition: opacity 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}

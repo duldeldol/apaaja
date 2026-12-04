@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksplorasi Destinasi &amp; UMKM — NusaLoka</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            alabaster: "#f5efe6",
+            parchment: "#ebe2d3",
+            obsidian: "#111613",
+            sienna: "#c2512d",
+            "sienna-dark": "#9e3e20",
+            lontar: "#d4a345",
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            editorial: ['"Playfair Display"', "serif"],
+            mono: ['"JetBrains Mono"', "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="bg-[#111613] text-alabaster antialiased selection:bg-sienna selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== FIXED SCENIC BACKGROUND ==================== -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#111613]">
+    <img
+      src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1800&q=85"
+      alt="Kepulauan Nusantara"
+      class="w-full h-full object-cover opacity-25"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 50% 25%, rgba(17, 22, 19, 0.45) 0%, rgba(17, 22, 19, 0.96) 85%);"
+    ></div>
+  </div>
+
+  <!-- ==================== UNIFIED FLOATING PILL NAVBAR ==================== -->
+  <header class="fixed top-4 sm:top-5 left-0 right-0 z-40 px-4 pointer-events-none">
+    <div class="glass-pill-dark pointer-events-auto max-w-4xl mx-auto rounded-full pl-5 pr-2 py-1.5 flex items-center justify-between gap-4">
+      <a href="./index.html" aria-label="NusaLoka" class="inline-flex items-center shrink-0">
+        <svg viewBox="0 0 210 54" class="h-8 w-auto fill-current">
+          <text x="98" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="30">
+            NusaLoka
+          </text>
+          <path d="M 30,40 C 72,48 134,47 180,36 C 136,44 74,44 30,40 Z" class="text-sienna fill-current" />
+          <path d="M 186,30 L 187.5,33.5 L 191,35 L 187.5,36.5 L 186,40 L 184.5,36.5 L 181,35 L 184.5,33.5 Z" class="text-sienna fill-current" />
+        </svg>
+      </a>
+
+      <nav class="relative hidden md:flex items-center gap-1.5 text-[13px] font-medium">
+        <a href="./index.html#beranda" class="pill-nav-item">Beranda</a>
+        <a href="./peta.html" class="pill-nav-item">Peta Nusantara</a>
+        <a href="./eksplorasi.html" class="pill-nav-item is-active bg-white/15 text-white font-semibold">Eksplorasi</a>
+      </nav>
+
+      <div class="flex items-center gap-1.5">
+        <a
+          href="./usulkan.html"
+          class="pill-cta-btn group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full text-[13px] font-semibold"
+        >
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+            <path d="M12 9v4M10 11h4" />
+          </svg>
+          <span>Usulkan Spot</span>
+        </a>
+
+        <button
+          id="btn-mobile-menu"
+          type="button"
+          aria-label="Menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/10 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pointer-events-auto mt-2.5 max-w-4xl mx-auto bg-[#161a17]/95 backdrop-blur-xl text-alabaster rounded-2xl p-4 shadow-xl space-y-2 text-sm font-medium">
+      <a href="./index.html#beranda" class="block py-1.5 hover:text-lontar">Beranda</a>
+      <a href="./peta.html" class="block py-1.5 hover:text-lontar">Peta Nusantara</a>
+      <a href="./eksplorasi.html" class="block py-1.5 text-lontar font-semibold">Eksplorasi</a>
+      <a href="./usulkan.html" class="inline-flex items-center gap-2 py-2 border-t border-white/10 text-sienna font-semibold">
+        <span>Usulkan Spot Budaya</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN EXPLORATION CATALOG ==================== -->
+  <main class="relative z-10 flex-1 pt-28 pb-20 px-4 sm:px-8 lg:px-12 max-w-7xl w-full mx-auto space-y-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-alabaster">
+          Eksplorasi Destinasi &amp; <span class="font-editorial italic text-lontar">UMKM Lokal</span>
+        </h1>
+        <p class="text-sm sm:text-base text-alabaster/70 max-w-xl leading-relaxed">
+          Jelajahi kisah pengrajin, kampung adat, dan wisata budaya di seluruh kepulauan Nusantara.
+        </p>
+      </div>
+      <span id="peta-spots-count" class="font-mono text-xs uppercase tracking-widest text-lontar/90 px-4 py-2 rounded-full bg-white/[0.06] backdrop-blur-md self-start md:self-auto">
+        8 SPOT TERKURASI
+      </span>
+    </div>
+
+    <!-- Region Filter Pills -->
+    <div id="region-pills" class="flex flex-wrap items-center gap-2"></div>
+
+    <!-- Cards Grid -->
+    <div id="peta-spots-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </main>
+
+  <!-- Modal Detail Cerita (Borderless Frosted Glass) -->
+  <div id="detail-modal" class="hidden modal-backdrop-smooth fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a0e0b]/80 backdrop-blur-md">
+    <div class="modal-card-smooth glass-card-premium rounded-3xl text-alabaster max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] relative">
+      <button
+        id="btn-close-detail"
+        type="button"
+        aria-label="Tutup detail"
+        class="group absolute top-4 right-4 z-10 inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#111613]/75 backdrop-blur-xl text-alabaster/90 hover:bg-sienna hover:text-white transition-all duration-300 shadow-lg"
+      >
+        <span class="font-mono text-[10px] uppercase tracking-widest">Tutup</span>
+        <svg class="w-3.5 h-3.5 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+      <div id="detail-modal-content"></div>
+    </div>
+  </div>
+
+  <script src="./js/data.js"></script>
+  <script src="./js/peta.js"></script>
+  <script src="./js/transitions.js"></script>
+</body>
+</html>
