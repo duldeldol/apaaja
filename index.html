@@ -29,7 +29,7 @@
           },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', "sans-serif"],
-            editorial: ['"DM Serif Display"', "serif"],
+            editorial: ['"Playfair Display"', "serif"],
             mono: ['"JetBrains Mono"', "monospace"],
           },
         },
@@ -128,10 +128,21 @@
       <p class="preloader-subtitle -mt-2 text-xs sm:text-sm text-alabaster/80 tracking-wide">
         Menelusuri jejak budaya &amp; pesona alam Nusantara.
       </p>
+
+      <div class="preloader-skip mt-8">
+        <button
+          id="btn-skip-preloader"
+          type="button"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-sienna text-alabaster/85 hover:text-white font-mono text-[10px] uppercase tracking-widest transition-colors"
+        >
+          <span>Lewati Intro</span>
+          <span>→</span>
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- ==================== FIXED MULTI-SCENE SCENIC BACKGROUNDS (OUTSIDE TRANSFORM STAGE) ==================== -->
+  <!-- ==================== FIXED MULTI-SCENE SCENIC BACKGROUNDS  ==================== -->
   <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#111613]">
     <!-- Scene 1: Hero (Bali Heritage & Lush Terraces) -->
     <img
@@ -235,7 +246,7 @@
   </header>
 
   <main>
-    <!-- ==================== STICKY SCROLL STAGE (HERO -> VISION) ==================== -->
+    <!-- ==================== STICKY SCROLL STAGE  ==================== -->
     <section id="beranda" class="relative h-[220vh] text-alabaster">
       <div class="sticky top-0 h-screen w-full overflow-hidden flex flex-col justify-between px-5 sm:px-8 lg:px-12 pt-28 pb-10">
         <!-- PHASE 1 OVERLAY: Hero Top-Left & Bottom-Left Copy -->
@@ -260,7 +271,7 @@
             </div>
           </div>
 
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div class="flex flex-col items-start gap-3">
             <p class="max-w-sm text-xs sm:text-sm text-alabaster/75 leading-relaxed">
               NusaLoka memetakan kisah warisan budaya, kuliner otentik, dan pengrajin UMKM di enam gugus kepulauan Indonesia.
             </p>
@@ -285,8 +296,8 @@
     </section>
 
     <!-- ==================== STICKY CHAPTER 2: 3 PILAR ==================== -->
-    <section id="pilar-budaya" class="sticky-chapter relative z-10 h-[155vh]">
-      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+    <section id="pilar-budaya" class="sticky-chapter relative z-10 lg:h-[155vh] py-16 lg:py-0">
+      <div class="lg:sticky lg:top-0 lg:h-screen w-full lg:overflow-hidden flex items-center lg:py-20">
         <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
@@ -306,7 +317,7 @@
 
           <div class="grid md:grid-cols-3 gap-6">
             <!-- Card 01 -->
-            <a href="./peta.html" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
+            <a href="./eksplorasi.html?kategori=Warisan%20Budaya" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
               <span class="pointer-events-none absolute -top-3 right-5 font-editorial italic text-8xl text-white/[0.04] group-hover:text-sienna/15 transition-colors select-none">
                 01
               </span>
@@ -333,7 +344,7 @@
             </a>
 
             <!-- Card 02 -->
-            <a href="./peta.html" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
+            <a href="./eksplorasi.html?kategori=Kuliner%20Otentik" class="card-3d-tilt glass-card-premium group relative rounded-3xl p-8 flex flex-col justify-between min-h-[270px] overflow-hidden">
               <span class="pointer-events-none absolute -top-3 right-5 font-editorial italic text-8xl text-white/[0.04] group-hover:text-lontar/15 transition-colors select-none">
                 02
               </span>
@@ -389,8 +400,8 @@
     </section>
 
     <!-- ==================== STICKY CHAPTER 3: SOROTAN BUDAYA PILIHAN ==================== -->
-    <section id="sorotan-budaya" class="sticky-chapter relative z-10 h-[165vh]">
-      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+    <section id="sorotan-budaya" class="sticky-chapter relative z-10 lg:h-[165vh] py-16 lg:py-0">
+      <div class="lg:sticky lg:top-0 lg:h-screen w-full lg:overflow-hidden flex items-center lg:py-20">
         <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
           <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div>
@@ -416,8 +427,8 @@
     </section>
 
     <!-- ==================== STICKY CHAPTER 4: DAMPAK & AJAKAN KONTRIBUSI ==================== -->
-    <section id="dampak-komunitas" class="sticky-chapter relative z-10 h-[145vh]">
-      <div class="sticky top-0 h-screen w-full overflow-hidden flex items-center py-20">
+    <section id="dampak-komunitas" class="sticky-chapter relative z-10 lg:h-[145vh] py-16 lg:py-0">
+      <div class="lg:sticky lg:top-0 lg:h-screen w-full lg:overflow-hidden flex items-center lg:py-20">
         <div class="chapter-stage max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 w-full will-change-transform">
           <div class="glass-card-premium rounded-3xl p-8 sm:p-12 grid lg:grid-cols-12 gap-8 items-center">
             <div class="lg:col-span-7 space-y-4">
@@ -451,7 +462,7 @@
                 <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/65 mt-1 block">Kepulauan</span>
               </div>
               <div>
-                <span id="stat-total-spots" class="block text-3xl sm:text-4xl font-medium text-alabaster">8+</span>
+                <span id="stat-total-spots" class="block text-3xl sm:text-4xl font-medium text-alabaster">9+</span>
                 <span class="font-mono text-[10px] uppercase tracking-wider text-alabaster/65 mt-1 block">Spot Budaya</span>
               </div>
               <div>
@@ -489,6 +500,7 @@
         <ul class="space-y-2.5 text-xs text-alabaster/75">
           <li><a href="#beranda" class="hover:text-white transition-colors">Beranda</a></li>
           <li><a href="./peta.html" class="hover:text-white transition-colors">Peta Nusantara</a></li>
+          <li><a href="./eksplorasi.html" class="hover:text-white transition-colors">Eksplorasi Katalog</a></li>
           <li><a href="#sorotan-budaya" class="hover:text-white transition-colors">Kisah Pilihan</a></li>
           <li><a href="./usulkan.html" class="inline-flex items-center gap-1.5 hover:text-sienna transition-colors">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
@@ -527,9 +539,9 @@
   </footer>
   </div><!-- End #reveal-stage -->
 
-  <!-- ==================== MODAL DETAIL CERITA (BORDERLESS FROSTED GLASS) ==================== -->
-  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a0e0b]/80 backdrop-blur-md">
-    <div class="glass-card-premium rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] relative">
+  <!-- ==================== MODAL DETAIL CERITA  ==================== -->
+  <div id="detail-modal" class="hidden modal-backdrop-smooth fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a0e0b]/80 backdrop-blur-md">
+    <div class="modal-card-smooth glass-card-premium rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto modal-scroll shadow-[0_32px_90px_-15px_rgba(0,0,0,0.9)] relative">
       <button
         id="btn-close-detail"
         type="button"
@@ -545,10 +557,8 @@
     </div>
   </div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-5 py-3 bg-obsidian text-alabaster text-xs font-mono uppercase tracking-wider shadow-xl"></div>
-
   <script src="./js/data.js"></script>
+  <script src="./js/shared.js"></script>
   <script src="./js/app.js"></script>
   <script src="./js/transitions.js"></script>
 </body>

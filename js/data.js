@@ -87,6 +87,23 @@ window.INITIAL_DESTINATIONS = [
     highlights: ["Kopi Kawa Daun", "Masjid Tua Ishlah", "Rendang Tungku Kayu"]
   },
   {
+    id: "sumatra-pempek-palembang",
+    name: "Kampung Pempek 26 Ilir",
+    region: "Sumatra",
+    province: "Palembang, Sumatra Selatan",
+    category: "Kuliner Otentik",
+    estimatedCost: 55000,
+    durationHours: 2,
+    rating: 4.9,
+    umkm: "Sentra Pengrajin Pempek Sungai Musi",
+    coords: { x: 210, y: 202 },
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80",
+    tagline: "Lorong kuliner khas Palembang dengan cita rasa ikan tenggiri & cuko gula aren.",
+    story:
+      "Berlokasi tak jauh dari tepian Sungai Musi, Kampung Pempek 26 Ilir menjadi pusat puluhan keluarga perajin pempek turun-temurun. Pengunjung dapat mencicipi ragam pempek lenggang, kapal selam, hingga tekwan hangat sambil menyaksikan langsung proses pembuatan cuko autentik berbasis gula batok Lubuklinggau.",
+    highlights: ["Pempek Ikan Tenggiri", "Cuko Gula Batok", "Sentra Kuliner Musi"]
+  },
+  {
     id: "kalimantan-lok-baintan",
     name: "Pasar Terapung Lok Baintan",
     region: "Kalimantan",

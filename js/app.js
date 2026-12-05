@@ -38,6 +38,7 @@ function runPreloader() {
   };
 
   setTimeout(dismiss, 3850);
+  document.getElementById("btn-skip-preloader")?.addEventListener("click", dismiss);
 }
 
 // ==================== ACTIVE NAV & SCROLL PROGRESS ====================
@@ -90,6 +91,8 @@ function initScrollChoreography() {
   const chapters = document.querySelectorAll(".sticky-chapter");
   chapters.forEach((ch) => chapterProgress.set(ch.id, 0));
 
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
   const tick = () => {
     const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     const targetTotal = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
@@ -110,11 +113,13 @@ function initScrollChoreography() {
       scene2.style.opacity = s2Opacity;
       scene3.style.opacity = s3Opacity;
 
-      const scale = 1 + currentTotalProgress * 0.12;
-      const translateY = -currentTotalProgress * 18;
-      scene1.style.transform = `scale(${scale}) translateY(${translateY}px)`;
-      scene2.style.transform = `scale(${scale}) translateY(${translateY}px)`;
-      scene3.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+      if (!prefersReducedMotion.matches) {
+        const scale = 1 + currentTotalProgress * 0.12;
+        const translateY = -currentTotalProgress * 18;
+        scene1.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+        scene2.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+        scene3.style.transform = `scale(${scale}) translateY(${translateY}px)`;
+      }
     }
 
     if (heroSection) {
@@ -126,31 +131,40 @@ function initScrollChoreography() {
       if (heroCopy) {
         const heroOpacity = Math.max(1 - currentHeroProgress * 2.4, 0);
         heroCopy.style.opacity = heroOpacity;
-        heroCopy.style.transform = `translateY(${-currentHeroProgress * 42}px)`;
+        heroCopy.style.transform = prefersReducedMotion.matches
+          ? ""
+          : `translateY(${-currentHeroProgress * 42}px)`;
       }
 
       if (visionCopy) {
         const visionIn = Math.min(Math.max((currentHeroProgress - 0.35) * 2.3, 0), 1);
         const visionOut = currentHeroProgress > 0.82 ? Math.max(1 - (currentHeroProgress - 0.82) * 5.5, 0) : 1;
         visionCopy.style.opacity = visionIn * visionOut;
-        visionCopy.style.transform = `translateY(${(1 - visionIn) * 26 - (1 - visionOut) * 30}px) scale(${0.96 + visionIn * 0.04})`;
+        visionCopy.style.transform = prefersReducedMotion.matches
+          ? ""
+          : `translateY(${(1 - visionIn) * 26 - (1 - visionOut) * 30}px) scale(${0.96 + visionIn * 0.04})`;
       }
     }
 
-    // Sticky Chapter Choreography (Same Smooth Enter -> Hold -> Exit Crossfade as Hero)
+    // Sticky Chapter Choreography on desktop only (mobile/tablet uses natural vertical flow)
     const winH = window.innerHeight;
+    const enableStickyChoreography = window.innerWidth >= 1024 && !prefersReducedMotion.matches;
     chapters.forEach((sec) => {
       const stage = sec.querySelector(".chapter-stage");
       if (!stage) return;
+      if (!enableStickyChoreography) {
+        stage.style.opacity = "";
+        stage.style.transform = "";
+        return;
+      }
+
       const r = sec.getBoundingClientRect();
       const totalTravel = sec.offsetHeight + winH;
-      // 0 when top enters bottom of viewport, 1 when bottom leaves top of viewport
       const targetP = Math.min(Math.max((winH - r.top) / totalTravel, 0), 1);
       const prevP = chapterProgress.get(sec.id) || 0;
       const p = prevP + (targetP - prevP) * 0.09;
       chapterProgress.set(sec.id, p);
 
-      // Enter: 0.08 -> 0.36 | Hold: 0.36 -> 0.68 | Exit: 0.68 -> 0.92
       let opacity = 1;
       let y = 0;
       let scale = 1;
@@ -204,21 +218,24 @@ function initScrollChoreography() {
 }
 
 function formatRupiah(amount) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return window.NusaLoka ? window.NusaLoka.formatRupiah(amount) : String(amount);
 }
 
 function getAllSpots() {
-  const initial = window.INITIAL_DESTINATIONS || [];
-  try {
-    const custom = JSON.parse(localStorage.getItem("nusaloka_custom_spots_v1") || "[]");
-    return [...custom, ...initial];
-  } catch {
-    return initial;
-  }
+  return window.NusaLoka ? window.NusaLoka.getAllSpots() : window.INITIAL_DESTINATIONS || [];
+}
+
+let homeModalCloseTimer = null;
+
+function closeHomeDetailModal() {
+  const modal = document.getElementById("detail-modal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  if (homeModalCloseTimer) clearTimeout(homeModalCloseTimer);
+  homeModalCloseTimer = setTimeout(() => {
+    modal.classList.add("hidden");
+    homeModalCloseTimer = null;
+  }, 360);
 }
 
 function renderFeaturedSpots() {
@@ -233,9 +250,11 @@ function renderFeaturedSpots() {
     .map((id) => allSpots.find((s) => s.id === id))
     .filter(Boolean);
 
+  const fallbackImg = window.NusaLoka?.FALLBACK_IMAGE || "";
+
   grid.innerHTML = featured
     .map(
-      (spot, i) => `
+      (spot) => `
       <article
         class="card-3d-tilt glass-card-premium rounded-3xl overflow-hidden flex flex-col"
       >
@@ -244,11 +263,12 @@ function renderFeaturedSpots() {
             src="${spot.image}"
             alt="${spot.name}"
             loading="lazy"
+            onerror="this.src='${fallbackImg}'"
             class="card-img w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#131714] via-[#131714]/20 to-transparent"></div>
-          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#111613]/70 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider text-lontar">
-            ${spot.region}
+          <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-[#111613]/70 backdrop-blur-md font-mono text-[10px] text-alabaster/90">
+            ★ ${spot.rating || "4.8"}
           </span>
           <span class="absolute bottom-3 left-5 font-mono text-[11px] text-alabaster/80">
             ${spot.province}
@@ -295,16 +315,6 @@ function renderFeaturedSpots() {
       card.style.transform = "";
     });
   });
-
-  document.getElementById("btn-close-detail")?.addEventListener("click", () => {
-    document.getElementById("detail-modal")?.classList.add("hidden");
-  });
-  document.getElementById("detail-modal")?.addEventListener("click", (e) => {
-    if (e.target.id === "detail-modal") e.target.classList.add("hidden");
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") document.getElementById("detail-modal")?.classList.add("hidden");
-  });
 }
 
 function openHomeDetailModal(spotId) {
@@ -313,21 +323,23 @@ function openHomeDetailModal(spotId) {
   const content = document.getElementById("detail-modal-content");
   if (!spot || !modal || !content) return;
 
+  const fallbackImg = window.NusaLoka?.FALLBACK_IMAGE || "";
+  const mapsUrl = window.NusaLoka ? window.NusaLoka.getGoogleMapsUrl(spot) : "#";
   const highlights = (spot.highlights || [])
     .map((h) => `<span class="px-3.5 py-1.5 rounded-full bg-white/[0.07] font-mono text-[11px] uppercase tracking-wider text-alabaster/85">${h}</span>`)
     .join("");
 
   content.innerHTML = `
     <div class="relative h-64 sm:h-72 overflow-hidden bg-obsidian">
-      <img src="${spot.image}" alt="${spot.name}" class="w-full h-full object-cover" />
+      <img src="${spot.image}" alt="${spot.name}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-t from-[#141815] via-[#141815]/25 to-transparent"></div>
       <span class="absolute bottom-4 left-6 sm:left-8 px-3 py-1 rounded-full bg-[#111613]/70 backdrop-blur-md font-mono text-[10px] uppercase tracking-widest text-lontar">
-        ${spot.region} // ${spot.province}
+        ${spot.province}
       </span>
     </div>
     <div class="p-6 sm:p-8 pt-4 space-y-5 text-alabaster">
       <div>
-        <span class="font-mono text-[11px] uppercase tracking-widest text-sienna font-semibold">${spot.category}</span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-sienna font-semibold">${spot.category} • ★ ${spot.rating || "4.8"}</span>
         <h3 class="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-alabaster leading-tight mt-1">${spot.name}</h3>
       </div>
 
@@ -349,14 +361,51 @@ function openHomeDetailModal(spotId) {
           <span class="font-mono font-bold text-alabaster mt-1 block">${spot.durationHours || 3} Jam</span>
         </div>
       </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <button
+          type="button"
+          id="btn-modal-share"
+          class="px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-alabaster text-xs font-semibold transition-colors"
+        >
+          Bagikan Spot
+        </button>
+        <a
+          href="${mapsUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sienna hover:bg-sienna-dark text-white text-xs font-semibold transition-colors"
+        >
+          <span>Buka di Google Maps</span>
+          <span>↗</span>
+        </a>
+      </div>
     </div>
   `;
 
+  document.getElementById("btn-modal-share")?.addEventListener("click", () => {
+    window.NusaLoka?.shareSpot(spot);
+  });
+
+  if (homeModalCloseTimer) {
+    clearTimeout(homeModalCloseTimer);
+    homeModalCloseTimer = null;
+  }
   modal.classList.remove("hidden");
+  void modal.offsetWidth;
+  requestAnimationFrame(() => modal.classList.add("is-open"));
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   runPreloader();
   initNavActiveState();
   initScrollChoreography();
+
+  document.getElementById("btn-close-detail")?.addEventListener("click", closeHomeDetailModal);
+  document.getElementById("detail-modal")?.addEventListener("click", (e) => {
+    if (e.target.id === "detail-modal") closeHomeDetailModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeHomeDetailModal();
+  });
 });

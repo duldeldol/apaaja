@@ -112,10 +112,24 @@
 
     <!-- Center Fullscreen Map Canvas -->
     <div class="relative w-full h-full flex items-center justify-center min-h-0">
+      <!-- Top Floating Map HUD (Region Pills + Reset Zoom on filter) -->
+      <div class="pointer-events-none absolute top-4 sm:top-6 left-4 right-4 z-20 max-w-6xl mx-auto">
+        <div class="flex items-center justify-between gap-2">
+          <div id="region-pills" class="pointer-events-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+          <button
+            id="btn-reset-map"
+            type="button"
+            class="hidden pointer-events-auto shrink-0 px-3.5 py-1.5 rounded-full bg-sienna hover:bg-sienna-dark text-white font-mono text-[10px] uppercase tracking-wider shadow-lg transition-colors"
+          >
+            Reset Zoom
+          </button>
+        </div>
+      </div>
+
       <!-- Frosted Tooltip on Pin Hover -->
       <div
         id="map-tooltip"
-        class="hidden pointer-events-none absolute z-20 px-3.5 py-2.5 rounded-xl bg-[#111613]/95 backdrop-blur-xl text-alabaster text-xs shadow-2xl"
+        class="hidden pointer-events-none absolute z-20 px-3.5 py-2.5 rounded-xl bg-[#111613]/95 backdrop-blur-xl border border-white/10 text-alabaster text-xs shadow-2xl"
       ></div>
 
       <svg
@@ -238,6 +252,11 @@
         <!-- Dynamic Coordinate Pins -->
         <g id="map-pins-layer"></g>
       </svg>
+
+      <!-- Bottom Filtered Spot Strip HUD (shown only when a region is selected) -->
+      <div id="map-spot-strip-wrap" class="hidden pointer-events-none absolute bottom-4 left-4 right-4 z-20 max-w-6xl mx-auto">
+        <div id="map-spot-strip" class="pointer-events-auto flex items-center gap-2.5 overflow-x-auto no-scrollbar py-1"></div>
+      </div>
     </div>
 
   </main>
@@ -261,6 +280,7 @@
   </div>
 
   <script src="./js/data.js"></script>
+  <script src="./js/shared.js"></script>
   <script src="./js/peta.js"></script>
   <script src="./js/transitions.js"></script>
 </body>

@@ -1,5 +1,4 @@
 const INITIAL_DESTINATIONS = window.INITIAL_DESTINATIONS || [];
-const STORAGE_KEY = "nusaloka_custom_spots_v1";
 
 const REGIONS = [
   "Semua",
@@ -9,6 +8,14 @@ const REGIONS = [
   "Kalimantan",
   "Sulawesi",
   "Papua & Maluku",
+];
+
+const CATEGORIES = [
+  "Semua",
+  "Warisan Budaya",
+  "Kuliner Otentik",
+  "Wisata Alam",
+  "UMKM & Pengrajin",
 ];
 
 const REGION_DEFAULT_COORDS = {
@@ -85,28 +92,43 @@ function zoomToRegion(region) {
 
 let destinations = [];
 let selectedRegion = "Semua";
+let selectedCategory = "Semua";
+let searchQuery = "";
+let sortBy = "featured";
 
 function formatRupiah(amount) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-    maximumFractionDigits: 0,
-  }).format(amount);
+  return window.NusaLoka ? window.NusaLoka.formatRupiah(amount) : String(amount);
 }
 
 function loadDestinations() {
-  try {
-    const custom = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-    destinations = [...custom, ...INITIAL_DESTINATIONS];
-  } catch {
-    destinations = [...INITIAL_DESTINATIONS];
-  }
+  destinations = window.NusaLoka ? window.NusaLoka.getAllSpots() : [...INITIAL_DESTINATIONS];
 }
 
 function getFiltered() {
-  return destinations.filter(
-    (d) => selectedRegion === "Semua" || d.region === selectedRegion
-  );
+  const q = searchQuery.trim().toLowerCase();
+  const filtered = destinations.filter((d) => {
+    const matchRegion = selectedRegion === "Semua" || d.region === selectedRegion;
+    const matchCategory = selectedCategory === "Semua" || d.category === selectedCategory;
+    const matchSearch =
+      !q ||
+      d.name.toLowerCase().includes(q) ||
+      d.province.toLowerCase().includes(q) ||
+      d.umkm.toLowerCase().includes(q) ||
+      d.category.toLowerCase().includes(q) ||
+      (d.tagline || "").toLowerCase().includes(q);
+    return matchRegion && matchCategory && matchSearch;
+  });
+
+  if (sortBy === "cost-asc") {
+    return [...filtered].sort((a, b) => (a.estimatedCost || 0) - (b.estimatedCost || 0));
+  }
+  if (sortBy === "cost-desc") {
+    return [...filtered].sort((a, b) => (b.estimatedCost || 0) - (a.estimatedCost || 0));
+  }
+  if (sortBy === "duration-asc") {
+    return [...filtered].sort((a, b) => (a.durationHours || 3) - (b.durationHours || 3));
+  }
+  return [...filtered].sort((a, b) => (b.rating || 4.8) - (a.rating || 4.8));
 }
 
 function renderPins() {
@@ -134,7 +156,10 @@ function renderPins() {
 
     pinEl.addEventListener("mouseenter", (e) => {
       if (!tooltip) return;
-      tooltip.innerHTML = `<span class="font-bold block text-alabaster">${spot.name}</span><span class="font-mono text-[10px] text-lontar">${spot.province}</span>`;
+      tooltip.innerHTML = `
+        <span class="font-bold block text-alabaster">${spot.name}</span>
+        <span class="font-mono text-[10px] text-lontar">${spot.province}</span>
+      `;
       tooltip.classList.remove("hidden");
       const rect = pinEl.closest(".relative").getBoundingClientRect();
       tooltip.style.left = `${Math.min(e.clientX - rect.left + 12, rect.width - 190)}px`;
@@ -148,12 +173,12 @@ function renderPins() {
       if (modalOpenTimer) clearTimeout(modalOpenTimer);
 
       selectedRegion = spot.region;
-      renderRegionControls();
+      renderControlsAndViews();
       zoomToRegion(spot.region);
 
       modalOpenTimer = setTimeout(() => {
         openDetailModal(spot.id);
-      }, 580);
+      }, 520);
     });
   });
 }
@@ -167,10 +192,10 @@ function renderRegionControls() {
         <button
           type="button"
           data-region="${region}"
-          class="region-pill px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider transition-all ${
+          class="region-pill shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ${
             isActive
               ? "bg-sienna text-white shadow-md"
-              : "bg-white/[0.06] text-alabaster/75 hover:bg-white/[0.14] hover:text-white"
+              : "bg-[#111613]/75 backdrop-blur-md border border-white/10 text-alabaster/75 hover:bg-white/[0.14] hover:text-white"
           }"
         >
           ${region}
@@ -187,22 +212,97 @@ function renderRegionControls() {
     el.classList.toggle("map-island-active", selectedRegion === el.dataset.mapRegion);
   });
 
-  const activeLabel = document.getElementById("active-region-label");
-  if (activeLabel) {
-    const count = getFiltered().length;
-    activeLabel.textContent =
-      selectedRegion === "Semua"
-        ? `SEMUA WILAYAH (${count} SPOT)`
-        : `${selectedRegion.toUpperCase()} (${count} SPOT)`;
+  const resetBtn = document.getElementById("btn-reset-map");
+  if (resetBtn) {
+    resetBtn.classList.toggle("hidden", selectedRegion === "Semua");
+  }
+}
+
+function renderCategoryControls() {
+  const catContainer = document.getElementById("category-pills");
+  if (!catContainer) return;
+
+  catContainer.innerHTML = CATEGORIES.map((cat) => {
+    const isActive = selectedCategory === cat;
+    return `
+      <button
+        type="button"
+        data-category="${cat}"
+        class="category-pill px-3.5 py-1.5 rounded-full text-[11px] font-semibold uppercase tracking-wider transition-all ${
+          isActive
+            ? "bg-lontar text-obsidian shadow-md"
+            : "bg-white/[0.06] text-alabaster/75 hover:bg-white/[0.14] hover:text-white"
+        }"
+      >
+        ${cat}
+      </button>
+    `;
+  }).join("");
+
+  catContainer.querySelectorAll(".category-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextCat = btn.dataset.category;
+      selectedCategory = selectedCategory === nextCat && nextCat !== "Semua" ? "Semua" : nextCat;
+      renderControlsAndViews();
+    });
+  });
+}
+
+function renderMapSpotStrip() {
+  const wrap = document.getElementById("map-spot-strip-wrap");
+  const strip = document.getElementById("map-spot-strip");
+  if (!wrap || !strip) return;
+
+  if (selectedRegion === "Semua") {
+    wrap.classList.add("hidden");
+    strip.innerHTML = "";
+    return;
   }
 
+  const list = getFiltered();
+  wrap.classList.remove("hidden");
+  const fallbackImg = window.NusaLoka?.FALLBACK_IMAGE || "";
+
+  strip.innerHTML = list
+    .map(
+      (spot) => `
+      <button
+        type="button"
+        data-strip-spot="${spot.id}"
+        class="shrink-0 flex items-center gap-3 px-3 py-2 rounded-2xl bg-[#111613]/88 hover:bg-[#1a211d] backdrop-blur-xl border border-white/10 hover:border-lontar/50 text-left transition-all max-w-[260px]"
+      >
+        <img
+          src="${spot.image}"
+          alt="${spot.name}"
+          onerror="this.src='${fallbackImg}'"
+          class="w-11 h-11 rounded-xl object-cover shrink-0 bg-obsidian"
+        />
+        <div class="min-w-0">
+          <span class="font-mono text-[9px] uppercase tracking-wider text-lontar block truncate">${spot.province}</span>
+          <span class="text-xs font-medium text-alabaster block truncate">${spot.name}</span>
+          <span class="font-mono text-[10px] text-alabaster/60 block truncate">${spot.category}</span>
+        </div>
+      </button>
+    `
+    )
+    .join("");
+
+  strip.querySelectorAll("[data-strip-spot]").forEach((btn) => {
+    btn.addEventListener("click", () => openDetailModal(btn.dataset.stripSpot));
+  });
+}
+
+function renderControlsAndViews() {
+  renderRegionControls();
+  renderCategoryControls();
   renderPins();
+  renderMapSpotStrip();
   renderGrid();
 }
 
 function setRegion(region) {
   selectedRegion = selectedRegion === region && region !== "Semua" ? "Semua" : region;
-  renderRegionControls();
+  renderControlsAndViews();
   zoomToRegion(selectedRegion);
 }
 
@@ -220,18 +320,29 @@ function closeDetailModalAndResetZoom() {
       modalCloseTimer = null;
     }, 360);
   }
-  selectedRegion = "Semua";
-  renderRegionControls();
-  zoomToRegion("Semua");
+
+  if (document.getElementById("nusantara-svg")) {
+    selectedRegion = "Semua";
+    renderControlsAndViews();
+    zoomToRegion("Semua");
+  }
 }
 
 function renderGrid() {
   const grid = document.getElementById("peta-spots-grid");
-  const countEl = document.getElementById("peta-spots-count");
+  const emptyEl = document.getElementById("peta-empty-state");
+  const list = getFiltered();
+
   if (!grid) return;
 
-  const list = getFiltered();
-  if (countEl) countEl.textContent = `${list.length} SPOT TERKURASI`;
+  if (list.length === 0) {
+    grid.innerHTML = "";
+    emptyEl?.classList.remove("hidden");
+    return;
+  }
+  emptyEl?.classList.add("hidden");
+
+  const fallbackImg = window.NusaLoka?.FALLBACK_IMAGE || "";
 
   grid.innerHTML = list
     .map(
@@ -242,12 +353,12 @@ function renderGrid() {
             src="${item.image}"
             alt="${item.name}"
             loading="lazy"
-            onerror="this.src='https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=900&q=80'"
+            onerror="this.src='${fallbackImg}'"
             class="card-img w-full h-full object-cover"
           />
           <div class="absolute inset-0 bg-gradient-to-t from-[#131714] via-[#131714]/20 to-transparent"></div>
-          <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-[#111613]/70 backdrop-blur-md font-mono text-[10px] uppercase tracking-wider text-lontar">
-            ${item.region}
+          <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-[#111613]/75 backdrop-blur-md font-mono text-[10px] text-alabaster/90">
+            ★ ${item.rating || "4.8"}
           </span>
           <span class="absolute bottom-3 left-5 font-mono text-[11px] text-alabaster/80">
             ${item.province}
@@ -256,20 +367,38 @@ function renderGrid() {
 
         <div class="p-6 pt-3 flex-1 flex flex-col justify-between space-y-4">
           <div>
-            <span class="font-mono text-[10px] uppercase tracking-widest text-sienna font-semibold">${item.category}</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono text-[10px] uppercase tracking-widest text-sienna font-semibold truncate">${item.category}</span>
+                ${
+                  item.isCustom
+                    ? '<span class="px-2 py-0.5 rounded-full bg-sienna/20 text-lontar font-mono text-[9px] uppercase tracking-wider shrink-0">Komunitas</span>'
+                    : ""
+                }
+              </div>
+              <span class="font-mono text-[10px] text-alabaster/55 shrink-0">${item.durationHours || 3} Jam</span>
+            </div>
             <h3 class="text-xl font-medium text-alabaster mt-1">${item.name}</h3>
             <p class="text-xs sm:text-sm text-alabaster/70 mt-2 line-clamp-2 leading-relaxed">${item.tagline}</p>
+            <p class="text-[11px] font-mono text-alabaster/60 mt-2 truncate">UMKM: ${item.umkm}</p>
           </div>
 
-          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
+          <div class="pt-4 border-t border-white/[0.06] flex items-center justify-between gap-2">
             <span class="font-mono text-xs text-lontar font-bold">${formatRupiah(item.estimatedCost)}</span>
-            <button
-              type="button"
-              data-detail-trigger="${item.id}"
-              class="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-sienna text-alabaster hover:text-white text-xs font-semibold transition-colors"
-            >
-              Baca Cerita →
-            </button>
+            <div class="flex items-center gap-1.5">
+              ${
+                item.isCustom
+                  ? `<button type="button" data-delete-custom="${item.id}" title="Hapus spot komunitas" class="px-3 py-2 rounded-full bg-white/[0.06] hover:bg-red-600/80 text-alabaster/75 hover:text-white text-[11px] font-semibold transition-colors">Hapus</button>`
+                  : ""
+              }
+              <button
+                type="button"
+                data-detail-trigger="${item.id}"
+                class="px-4 py-2 rounded-full bg-white/[0.08] hover:bg-sienna text-alabaster hover:text-white text-xs font-semibold transition-colors"
+              >
+                Baca Cerita →
+              </button>
+            </div>
           </div>
         </div>
       </article>
@@ -279,6 +408,13 @@ function renderGrid() {
 
   grid.querySelectorAll("[data-detail-trigger]").forEach((el) => {
     el.addEventListener("click", () => openDetailModal(el.dataset.detailTrigger));
+  });
+
+  grid.querySelectorAll("[data-delete-custom]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      window.NusaLoka?.removeCustomSpot(btn.dataset.deleteCustom);
+    });
   });
 
   // 3D Tilt on Hover
@@ -302,21 +438,23 @@ function openDetailModal(spotId) {
   const content = document.getElementById("detail-modal-content");
   if (!spot || !modal || !content) return;
 
+  const fallbackImg = window.NusaLoka?.FALLBACK_IMAGE || "";
+  const mapsUrl = window.NusaLoka ? window.NusaLoka.getGoogleMapsUrl(spot) : "#";
   const highlights = (spot.highlights || [])
     .map((h) => `<span class="px-3.5 py-1.5 rounded-full bg-white/[0.07] font-mono text-[11px] uppercase tracking-wider text-alabaster/85">${h}</span>`)
     .join("");
 
   content.innerHTML = `
     <div class="relative h-64 sm:h-72 overflow-hidden bg-obsidian">
-      <img src="${spot.image}" alt="${spot.name}" class="w-full h-full object-cover" />
+      <img src="${spot.image}" alt="${spot.name}" onerror="this.src='${fallbackImg}'" class="w-full h-full object-cover" />
       <div class="absolute inset-0 bg-gradient-to-t from-[#141815] via-[#141815]/25 to-transparent"></div>
       <span class="absolute bottom-4 left-6 sm:left-8 px-3 py-1 rounded-full bg-[#111613]/70 backdrop-blur-md font-mono text-[10px] uppercase tracking-widest text-lontar">
-        ${spot.region} // ${spot.province}
+        ${spot.province}
       </span>
     </div>
     <div class="p-6 sm:p-8 pt-4 space-y-5 text-alabaster">
       <div>
-        <span class="font-mono text-[11px] uppercase tracking-widest text-sienna font-semibold">${spot.category}</span>
+        <span class="font-mono text-[11px] uppercase tracking-widest text-sienna font-semibold">${spot.category} • ★ ${spot.rating || "4.8"}</span>
         <h3 class="text-2xl sm:text-4xl font-medium tracking-[-0.02em] text-alabaster leading-tight mt-1">${spot.name}</h3>
       </div>
 
@@ -338,8 +476,44 @@ function openDetailModal(spotId) {
           <span class="font-mono font-bold text-alabaster mt-1 block">${spot.durationHours || 3} Jam</span>
         </div>
       </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            id="btn-modal-share"
+            class="px-4 py-2.5 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-alabaster text-xs font-semibold transition-colors"
+          >
+            Bagikan Spot
+          </button>
+          ${
+            spot.isCustom
+              ? `<button type="button" id="btn-modal-delete-custom" class="px-4 py-2.5 rounded-full bg-white/[0.06] hover:bg-red-600/80 text-xs font-semibold text-alabaster/80 hover:text-white transition-colors">Hapus Spot</button>`
+              : ""
+          }
+        </div>
+
+        <a
+          href="${mapsUrl}"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sienna hover:bg-sienna-dark text-white text-xs font-semibold transition-colors"
+        >
+          <span>Buka di Google Maps</span>
+          <span>↗</span>
+        </a>
+      </div>
     </div>
   `;
+
+  document.getElementById("btn-modal-share")?.addEventListener("click", () => {
+    window.NusaLoka?.shareSpot(spot);
+  });
+
+  document.getElementById("btn-modal-delete-custom")?.addEventListener("click", () => {
+    window.NusaLoka?.removeCustomSpot(spot.id);
+    closeDetailModalAndResetZoom();
+  });
 
   if (modalCloseTimer) {
     clearTimeout(modalCloseTimer);
@@ -352,21 +526,31 @@ function openDetailModal(spotId) {
   });
 }
 
-function initScrollProgress() {
-  const progressBar = document.getElementById("nav-scroll-progress");
-  if (!progressBar) return;
-  const update = () => {
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const pct = maxScroll > 0 ? Math.min((window.scrollY / maxScroll) * 100, 100) : 0;
-    progressBar.style.width = `${pct}%`;
-  };
-  update();
-  window.addEventListener("scroll", update, { passive: true });
+function resetAllFilters() {
+  selectedRegion = "Semua";
+  selectedCategory = "Semua";
+  searchQuery = "";
+  sortBy = "featured";
+  const searchInput = document.getElementById("explore-search");
+  const sortSelect = document.getElementById("explore-sort");
+  if (searchInput) searchInput.value = "";
+  if (sortSelect) {
+    sortSelect.value = "featured";
+    sortSelect.dispatchEvent(new Event("change"));
+  }
+  renderControlsAndViews();
 }
 
 document.addEventListener("DOMContentLoaded", () => {
   loadDestinations();
-  renderRegionControls();
+
+  const params = new URLSearchParams(window.location.search);
+  const urlCat = params.get("kategori");
+  const urlRegion = params.get("region");
+  if (urlCat && CATEGORIES.includes(urlCat)) selectedCategory = urlCat;
+  if (urlRegion && REGIONS.includes(urlRegion)) selectedRegion = urlRegion;
+
+  renderControlsAndViews();
 
   document.querySelectorAll("[data-map-region]").forEach((el) => {
     el.addEventListener("click", (e) => {
@@ -380,6 +564,23 @@ document.addEventListener("DOMContentLoaded", () => {
       setRegion("Semua");
     }
   });
+
+  document.getElementById("btn-reset-map")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setRegion("Semua");
+  });
+
+  document.getElementById("explore-search")?.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById("explore-sort")?.addEventListener("change", (e) => {
+    sortBy = e.target.value;
+    renderGrid();
+  });
+
+  document.getElementById("btn-reset-filters")?.addEventListener("click", resetAllFilters);
 
   document.getElementById("btn-close-detail")?.addEventListener("click", closeDetailModalAndResetZoom);
   document.getElementById("detail-modal")?.addEventListener("click", (e) => {
@@ -396,10 +597,14 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Mobile Menu Toggle
   const mobileMenuBtn = document.getElementById("btn-mobile-menu");
   const mobileMenu = document.getElementById("mobile-menu");
   mobileMenuBtn?.addEventListener("click", () => {
     mobileMenu?.classList.toggle("hidden");
+  });
+
+  window.addEventListener("nusaloka:spots-changed", () => {
+    loadDestinations();
+    renderControlsAndViews();
   });
 });

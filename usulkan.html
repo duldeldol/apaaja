@@ -37,11 +37,24 @@
 
   <link rel="stylesheet" href="./css/style.css" />
 </head>
-<body class="bg-alabaster text-obsidian antialiased selection:bg-sienna selection:text-white">
+<body class="bg-[#111613] text-alabaster antialiased selection:bg-sienna selection:text-white min-h-screen flex flex-col">
+
+  <!-- ==================== FIXED SCENIC BACKGROUND ==================== -->
+  <div class="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#111613]">
+    <img
+      src="https://images.unsplash.com/photo-1559628233-100c798642d4?auto=format&fit=crop&w=1800&q=85"
+      alt="Karya Budaya Nusantara"
+      class="w-full h-full object-cover opacity-25"
+    />
+    <div
+      class="absolute inset-0"
+      style="background: radial-gradient(circle at 50% 25%, rgba(17, 22, 19, 0.45) 0%, rgba(17, 22, 19, 0.96) 85%);"
+    ></div>
+  </div>
 
   <!-- ==================== UNIFIED FLOATING PILL NAVBAR ==================== -->
   <header class="fixed top-4 sm:top-5 left-0 right-0 z-40 px-4 pointer-events-none">
-    <div class="glass-pill-light pointer-events-auto relative max-w-4xl mx-auto rounded-full pl-5 pr-2 py-1.5 flex items-center justify-between gap-4">
+    <div class="glass-pill-dark pointer-events-auto max-w-4xl mx-auto rounded-full pl-5 pr-2 py-1.5 flex items-center justify-between gap-4">
       <a href="./index.html" aria-label="NusaLoka" class="inline-flex items-center shrink-0">
         <svg viewBox="0 0 210 54" class="h-8 w-auto fill-current">
           <text x="98" y="33" text-anchor="middle" font-family="Playfair Display, serif" font-style="italic" font-weight="700" font-size="30">
@@ -52,85 +65,168 @@
         </svg>
       </a>
 
-      <nav class="hidden md:flex items-center gap-1.5 text-[13px] font-medium">
+      <nav class="relative hidden md:flex items-center gap-1.5 text-[13px] font-medium">
         <a href="./index.html#beranda" class="pill-nav-item">Beranda</a>
         <a href="./peta.html" class="pill-nav-item">Peta Nusantara</a>
         <a href="./eksplorasi.html" class="pill-nav-item">Eksplorasi</a>
       </nav>
 
-      <a
-        href="./usulkan.html"
-        class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sienna text-white text-[13px] font-semibold shadow-sm"
-      >
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-          <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
-          <path d="M12 9v4M10 11h4" />
-        </svg>
-        <span>Usulkan Spot</span>
+      <div class="flex items-center gap-1.5">
+        <a
+          href="./usulkan.html"
+          class="group inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-sienna text-white text-[13px] font-semibold transition-colors"
+        >
+          <svg class="w-4 h-4 transition-transform duration-300 group-hover:scale-110" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+            <path d="M12 9v4M10 11h4" />
+          </svg>
+          <span>Usulkan Spot</span>
+        </a>
+
+        <button
+          id="btn-mobile-menu"
+          type="button"
+          aria-label="Menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full hover:bg-white/10 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden pointer-events-auto mt-2.5 max-w-4xl mx-auto bg-[#161a17]/95 backdrop-blur-xl text-alabaster rounded-2xl p-4 shadow-xl space-y-2 text-sm font-medium border border-white/10">
+      <a href="./index.html#beranda" class="block py-1.5 hover:text-lontar">Beranda</a>
+      <a href="./peta.html" class="block py-1.5 hover:text-lontar">Peta Nusantara</a>
+      <a href="./eksplorasi.html" class="block py-1.5 hover:text-lontar">Eksplorasi</a>
+      <a href="./usulkan.html" class="inline-flex items-center gap-2 py-2 border-t border-white/10 text-sienna font-semibold">
+        <span>Usulkan Spot Budaya</span>
       </a>
     </div>
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="pt-32 pb-20">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+  <main class="relative z-10 flex-1 pt-28 pb-20 px-4 sm:px-8 lg:px-12">
+    <div class="max-w-7xl mx-auto">
       <!-- Page Header -->
-      <div class="pb-8 mb-10 hairline-b">
-        <span class="font-mono text-xs uppercase tracking-widest text-sienna">
-          KONTRIBUSI KOMUNITAS // PEMBERDAYAAN LOKAL
-        </span>
-        <h1 class="font-editorial text-4xl sm:text-6xl text-obsidian mt-2 leading-tight">
-          Usulkan Spot Budaya &amp; UMKM
+      <div class="pb-8 mb-10 border-b border-white/10">
+        <h1 class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-alabaster leading-tight">
+          Usulkan Spot Budaya &amp; <span class="font-editorial italic text-lontar">UMKM Lokal</span>
         </h1>
-        <p class="text-sm sm:text-base text-obsidian/75 max-w-2xl mt-3 leading-relaxed">
-          Punya desa adat, kuliner tradisional, atau sanggar pengrajin lokal yang belum terdata? Daftarkan di sini agar langsung muncul di Peta Interaktif dan Direktori NusaLoka.
+        <p class="text-sm sm:text-base text-alabaster/70 max-w-2xl mt-3 leading-relaxed">
+          Punya desa adat, kuliner tradisional, atau sanggar pengrajin lokal yang belum terdata? Daftarkan titik lokasinya di sini agar langsung tampil di Peta Nusantara dan Katalog Eksplorasi.
         </p>
       </div>
 
-      <div class="grid lg:grid-cols-12 gap-10 items-start">
-        <!-- Left Info Panel -->
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <!-- Left Info Panel + Zoomable Mini-Map Pin Picker -->
         <div class="lg:col-span-5 space-y-6">
-          <div class="bg-obsidian text-alabaster p-6 space-y-4">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-lontar">KENAPA IKUT BERKONTRIBUSI?</p>
-            <h2 class="font-editorial text-2xl leading-snug">
-              Membantu pengrajin &amp; desa wisata daerah lebih mudah ditemukan.
-            </h2>
-            <ul class="space-y-3 text-xs text-alabaster/80 pt-2 border-t border-alabaster/15">
-              <li>• Spot baru otomatis muncul di koordinat peta kepulauan.</li>
-              <li>• Cerita sejarah &amp; nama UMKM lokal langsung terkurasi di direktori.</li>
-              <li>• Tersimpan langsung di browser (`localStorage`) untuk simulasi demo.</li>
-            </ul>
+          <div class="glass-card-premium rounded-3xl p-6 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-lontar">PILIH TITIK KOORDINAT PETA</p>
+              <span id="coords-readout" class="font-mono text-[10px] px-2.5 py-1 rounded-full bg-white/[0.07] text-alabaster/80">
+                X: 338 • Y: 280
+              </span>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden bg-[#0c110e] border border-white/10">
+              <!-- Zoom Controls -->
+              <div class="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-[#111613]/85 backdrop-blur-md border border-white/10 rounded-full p-1 shadow-lg">
+                <button
+                  id="btn-mini-zoom-out"
+                  type="button"
+                  aria-label="Perkecil peta"
+                  class="w-7 h-7 rounded-full hover:bg-white/10 text-alabaster text-sm font-bold inline-flex items-center justify-center transition-colors"
+                >
+                  −
+                </button>
+                <span id="mini-zoom-level" class="font-mono text-[10px] text-lontar px-1.5 min-w-[34px] text-center">1.0x</span>
+                <button
+                  id="btn-mini-zoom-in"
+                  type="button"
+                  aria-label="Perbesar peta"
+                  class="w-7 h-7 rounded-full hover:bg-white/10 text-alabaster text-sm font-bold inline-flex items-center justify-center transition-colors"
+                >
+                  +
+                </button>
+                <button
+                  id="btn-mini-zoom-reset"
+                  type="button"
+                  aria-label="Reset zoom peta"
+                  class="px-2 h-7 rounded-full bg-white/[0.06] hover:bg-sienna text-[10px] font-mono uppercase tracking-wider text-alabaster/80 hover:text-white transition-colors"
+                >
+                  Reset
+                </button>
+              </div>
+
+              <svg
+                id="mini-map-picker"
+                viewBox="48 16 916 322"
+                class="w-full h-56 sm:h-64 block cursor-crosshair select-none touch-none"
+                aria-label="Klik atau zoom peta untuk menentukan titik lokasi"
+              >
+                <image
+                  href="./assets/id.svg"
+                  x="0"
+                  y="0"
+                  width="1000"
+                  height="368"
+                  style="opacity: 0.78; filter: saturate(0.75) brightness(0.78);"
+                />
+                <circle id="mini-map-pulse" cx="338" cy="280" r="16" fill="rgba(194, 81, 45, 0.35)" pointer-events="none" />
+                <circle id="mini-map-pin" cx="338" cy="280" r="6.5" fill="#ef744b" stroke="#f5efe6" stroke-width="2" pointer-events="none" />
+              </svg>
+            </div>
+
+            <p class="text-xs text-alabaster/65 leading-relaxed">
+              Klik peta untuk menaruh pin lokasi. Gunakan tombol <strong>+ / −</strong> atau scroll untuk zoom dan geser peta saat diperbesar agar posisi pin lebih akurat.
+            </p>
           </div>
 
-          <div class="bg-white hairline-all p-5 space-y-2">
-            <p class="font-mono text-[10px] uppercase tracking-widest text-sienna">TIPS PENGISIAN</p>
-            <p class="text-xs text-obsidian/75 leading-relaxed">
-              Sertakan nama sanggar, kelompok pengrajin, atau pelaku kuliner spesifik di kolom <strong>UMKM Lokal</strong> supaya wisatawan tahu siapa yang bisa mereka dukung saat berkunjung.
-            </p>
+          <div class="glass-card-premium rounded-3xl p-6 space-y-3">
+            <p class="font-mono text-[10px] uppercase tracking-widest text-sienna">KENAPA BERKONTRIBUSI?</p>
+            <h2 class="font-editorial text-2xl leading-snug text-alabaster">
+              Membantu pengrajin &amp; desa wisata daerah lebih mudah ditemukan.
+            </h2>
+            <ul class="space-y-2.5 text-xs text-alabaster/75 pt-2 border-t border-white/10">
+              <li>• Spot baru langsung tampil dengan pin di Peta Nusantara.</li>
+              <li>• Kisah tradisi dan nama UMKM lokal langsung terkurasi di Eksplorasi.</li>
+              <li>• Wisatawan bisa langsung membuka rute ke Google Maps &amp; membagikannya.</li>
+            </ul>
           </div>
         </div>
 
         <!-- Right Form -->
-        <div class="lg:col-span-7 bg-white hairline-all p-6 sm:p-8">
+        <div class="lg:col-span-7 glass-card-premium rounded-3xl p-6 sm:p-8">
           <form id="contribute-page-form" class="space-y-5 text-sm">
             <div>
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+              <label for="input-name" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
                 Nama Destinasi / Spot Budaya
               </label>
               <input
+                id="input-name"
                 name="name"
                 required
                 placeholder="cth. Kampung Tenun Troso"
-                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                class="w-full px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster placeholder:text-alabaster/40 focus:outline-none focus:border-sienna transition-colors"
               />
             </div>
 
             <div class="grid sm:grid-cols-2 gap-4">
               <div>
-                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                <label for="input-region" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
                   Wilayah Kepulauan
                 </label>
-                <select name="region" class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna">
+                <select
+                  id="input-region"
+                  name="region"
+                  data-custom-dropdown
+                  data-dropdown-rounded="rounded-2xl"
+                  data-dropdown-padding="px-4 py-3"
+                  data-dropdown-text="text-sm"
+                >
                   <option>Sumatra</option>
                   <option selected>Jawa</option>
                   <option>Bali &amp; Nusa Tenggara</option>
@@ -140,10 +236,17 @@
                 </select>
               </div>
               <div>
-                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+                <label for="input-category" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
                   Kategori
                 </label>
-                <select name="category" class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna">
+                <select
+                  id="input-category"
+                  name="category"
+                  data-custom-dropdown
+                  data-dropdown-rounded="rounded-2xl"
+                  data-dropdown-padding="px-4 py-3"
+                  data-dropdown-text="text-sm"
+                >
                   <option>Warisan Budaya</option>
                   <option>Kuliner Otentik</option>
                   <option>Wisata Alam</option>
@@ -152,84 +255,135 @@
               </div>
             </div>
 
-            <div class="grid sm:grid-cols-2 gap-4">
-              <div>
-                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+            <div class="grid sm:grid-cols-3 gap-4">
+              <div class="sm:col-span-1">
+                <label for="input-province" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
                   Kota / Provinsi
                 </label>
                 <input
+                  id="input-province"
                   name="province"
                   required
-                  placeholder="cth. Jepara, Jawa Tengah"
-                  class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                  placeholder="cth. Jepara, Jateng"
+                  class="w-full px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster placeholder:text-alabaster/40 focus:outline-none focus:border-sienna transition-colors"
                 />
               </div>
               <div>
-                <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
-                  Estimasi Biaya Kunjungan (Rp)
+                <label for="input-cost" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
+                  Estimasi Biaya (Rp)
                 </label>
                 <input
+                  id="input-cost"
                   name="estimatedCost"
                   type="number"
                   min="0"
+                  step="5000"
                   value="50000"
                   required
-                  class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                  data-number-stepper
+                  class="nl-number-input w-full pl-4 pr-11 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster focus:outline-none focus:border-sienna transition-colors"
+                />
+              </div>
+              <div>
+                <label for="input-duration" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
+                  Durasi (Jam)
+                </label>
+                <input
+                  id="input-duration"
+                  name="durationHours"
+                  type="number"
+                  min="1"
+                  max="24"
+                  step="1"
+                  value="3"
+                  required
+                  data-number-stepper
+                  class="nl-number-input w-full pl-4 pr-11 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster focus:outline-none focus:border-sienna transition-colors"
                 />
               </div>
             </div>
 
             <div>
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
+              <label for="input-umkm" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
                 Nama UMKM / Sanggar Lokal
               </label>
               <input
+                id="input-umkm"
                 name="umkm"
                 required
                 placeholder="cth. Galeri Tenun Ikat Kartini"
-                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                class="w-full px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster placeholder:text-alabaster/40 focus:outline-none focus:border-sienna transition-colors"
+              />
+            </div>
+
+            <!-- Photo Preset / Custom URL -->
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <label for="input-image" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70">
+                  Foto Destinasi (Pilih Preset atau Link URL)
+                </label>
+                <span class="font-mono text-[10px] text-lontar">OPSIONAL</span>
+              </div>
+
+              <div id="photo-presets" class="grid grid-cols-4 gap-2"></div>
+
+              <input
+                id="input-image"
+                name="image"
+                type="url"
+                placeholder="https://images.unsplash.com/..."
+                class="w-full px-4 py-2.5 rounded-2xl bg-white/[0.06] border border-white/10 text-xs text-alabaster placeholder:text-alabaster/40 focus:outline-none focus:border-sienna transition-colors"
               />
             </div>
 
             <div>
-              <label class="block font-mono text-[11px] uppercase tracking-wider text-obsidian/70 mb-1.5">
-                Cerita Singkat Budaya
+              <label for="input-story" class="block font-mono text-[11px] uppercase tracking-wider text-alabaster/70 mb-1.5">
+                Cerita Singkat Budaya &amp; Keunikan
               </label>
               <textarea
+                id="input-story"
                 name="story"
                 rows="4"
                 required
                 placeholder="Ceritakan keunikan sejarah, tradisi, atau proses kerajinan di tempat ini..."
-                class="w-full px-4 py-3 bg-alabaster/50 hairline-all focus:outline-none focus:border-sienna"
+                class="w-full px-4 py-3 rounded-2xl bg-white/[0.06] border border-white/10 text-alabaster placeholder:text-alabaster/40 focus:outline-none focus:border-sienna transition-colors"
               ></textarea>
             </div>
 
             <button
               type="submit"
-              class="w-full py-3.5 bg-sienna text-white text-xs font-semibold uppercase tracking-wider hover:bg-sienna-dark transition-colors"
+              class="w-full py-3.5 rounded-full bg-sienna hover:bg-sienna-dark text-white text-xs font-bold uppercase tracking-wider transition-colors shadow-lg"
             >
               Simpan &amp; Tampilkan di NusaLoka
             </button>
           </form>
 
           <!-- Success State -->
-          <div id="submit-success-box" class="hidden text-center py-8 space-y-4">
-            <span class="inline-block font-mono text-xs uppercase tracking-widest text-sienna">BERHASIL TERSIMPAN</span>
-            <h3 class="font-editorial text-3xl text-obsidian">Spot Budaya Baru Ditambahkan!</h3>
-            <p class="text-sm text-obsidian/70 max-w-md mx-auto">
-              Data tempat dan UMKM lokal barusan udah masuk ke direktori serta peta Nusantara.
+          <div id="submit-success-box" class="hidden text-center py-10 space-y-4">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-sienna/20 font-mono text-xs uppercase tracking-widest text-lontar">
+              BERHASIL TERSIMPAN
+            </span>
+            <h3 class="font-editorial text-3xl text-alabaster">Spot Budaya Baru Ditambahkan!</h3>
+            <p class="text-sm text-alabaster/75 max-w-md mx-auto leading-relaxed">
+              Destinasi beserta profil UMKM lokal yang kamu usulkan kini sudah aktif di Peta Nusantara dan Katalog Eksplorasi.
             </p>
-            <div class="pt-2 flex flex-wrap justify-center gap-3">
+            <div class="pt-3 flex flex-wrap justify-center gap-3">
               <a
-                href="./index.html#galeri-budaya"
-                class="px-6 py-3 bg-obsidian text-alabaster text-xs font-semibold uppercase tracking-wider hover:bg-sienna transition-colors"
+                href="./peta.html"
+                class="px-6 py-3 rounded-full bg-sienna hover:bg-sienna-dark text-white text-xs font-semibold uppercase tracking-wider transition-colors"
               >
-                Lihat di Direktori →
+                Lihat di Peta Nusantara →
+              </a>
+              <a
+                href="./eksplorasi.html"
+                class="px-6 py-3 rounded-full bg-white/[0.08] hover:bg-white/[0.15] text-alabaster text-xs font-semibold uppercase tracking-wider transition-colors"
+              >
+                Buka Eksplorasi
               </a>
               <button
                 id="btn-add-another"
                 type="button"
-                class="px-6 py-3 hairline-all text-xs font-semibold uppercase tracking-wider hover:bg-parchment transition-colors"
+                class="px-6 py-3 rounded-full border border-white/15 text-xs font-semibold uppercase tracking-wider text-alabaster/80 hover:text-white transition-colors"
               >
                 Tambah Spot Lain
               </button>
@@ -240,13 +394,9 @@
     </div>
   </main>
 
-  <footer class="bg-obsidian text-alabaster py-10 border-t border-alabaster/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-wider text-alabaster/60">
-      <span>© 2026 NUSALOKA — BUDAYA &amp; PARIWISATA NUSANTARA</span>
-      <a href="./index.html" class="text-lontar hover:underline">KEMBALI KE BERANDA →</a>
-    </div>
-  </footer>
-
+  <script src="./js/data.js"></script>
+  <script src="./js/shared.js"></script>
+  <script src="./js/dropdown.js"></script>
   <script src="./js/usulkan.js"></script>
   <script src="./js/transitions.js"></script>
 </body>

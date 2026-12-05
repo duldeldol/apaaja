@@ -118,16 +118,74 @@
           Jelajahi kisah pengrajin, kampung adat, dan wisata budaya di seluruh kepulauan Nusantara.
         </p>
       </div>
-      <span id="peta-spots-count" class="font-mono text-xs uppercase tracking-widest text-lontar/90 px-4 py-2 rounded-full bg-white/[0.06] backdrop-blur-md self-start md:self-auto">
-        8 SPOT TERKURASI
-      </span>
     </div>
 
-    <!-- Region Filter Pills -->
-    <div id="region-pills" class="flex flex-wrap items-center gap-2"></div>
+    <!-- Search, Category, Region & Sort Toolbar -->
+    <section class="relative z-30 glass-card-premium rounded-3xl p-4 sm:p-5 space-y-4">
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-alabaster/45 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-3.5-3.5" />
+          </svg>
+          <input
+            id="explore-search"
+            type="search"
+            placeholder="Cari destinasi, provinsi, atau nama UMKM lokal..."
+            class="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/[0.06] border border-white/10 text-sm text-alabaster placeholder:text-alabaster/45 focus:outline-none focus:border-sienna transition-colors"
+          />
+        </div>
+
+        <div class="flex items-center gap-2.5 shrink-0">
+          <label for="explore-sort" class="font-mono text-[10px] uppercase tracking-wider text-alabaster/55">Urutkan</label>
+          <select
+            id="explore-sort"
+            data-custom-dropdown
+            data-dropdown-rounded="rounded-full"
+            data-dropdown-padding="px-4 py-2.5"
+            data-dropdown-text="text-xs"
+            class="min-w-[185px]"
+          >
+            <option value="featured">Rekomendasi (Rating)</option>
+            <option value="cost-asc">Biaya Termurah</option>
+            <option value="cost-desc">Biaya Tertinggi</option>
+            <option value="duration-asc">Durasi Tercepat</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="space-y-2.5 pt-1 border-t border-white/[0.06]">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-alabaster/50 mr-1">Wilayah:</span>
+          <div id="region-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-alabaster/50 mr-1">Kategori:</span>
+          <div id="category-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+      </div>
+    </section>
 
     <!-- Cards Grid -->
-    <div id="peta-spots-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    <div id="peta-spots-grid" class="relative z-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+    <!-- Empty State -->
+    <div id="peta-empty-state" class="hidden glass-card-premium rounded-3xl p-10 text-center space-y-3">
+      <p class="font-mono text-xs uppercase tracking-widest text-lontar">TIDAK DITEMUKAN</p>
+      <h2 class="text-xl font-medium text-alabaster">Belum ada destinasi yang cocok dengan filter ini</h2>
+      <p class="text-xs sm:text-sm text-alabaster/65 max-w-md mx-auto">
+        Coba ubah kata kunci pencarian, atau reset filter wilayah dan kategori untuk melihat seluruh kurasi Nusantara.
+      </p>
+      <div class="pt-2">
+        <button
+          id="btn-reset-filters"
+          type="button"
+          class="px-5 py-2.5 rounded-full bg-sienna hover:bg-sienna-dark text-white text-xs font-semibold uppercase tracking-wider transition-colors"
+        >
+          Reset Semua Filter
+        </button>
+      </div>
+    </div>
   </main>
 
   <!-- Modal Detail Cerita (Borderless Frosted Glass) -->
@@ -149,6 +207,8 @@
   </div>
 
   <script src="./js/data.js"></script>
+  <script src="./js/shared.js"></script>
+  <script src="./js/dropdown.js"></script>
   <script src="./js/peta.js"></script>
   <script src="./js/transitions.js"></script>
 </body>
